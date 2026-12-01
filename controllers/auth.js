@@ -5,7 +5,7 @@ const Child = require("../models/Child")
 exports.getLogin = (req, res) => {
   //if user is already logged in
   if (req.user) {
-    console.log(req.user)
+    //console.log(req.user)
     return res.redirect("/home");
   }
   res.render("login", {
@@ -144,3 +144,4 @@ exports.postRegisterChild = (req, res, next) => {
   })
   res.redirect("/home");
 };
+

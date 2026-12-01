@@ -3,14 +3,14 @@
   "version": "1.0.0",
   "description": "food + mood tracker",
   "main": "server.js",
-
-    "scripts": {
+  "scripts": {
     "start": "nodemon server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "",
   "license": "MIT",
   "dependencies": {
+    "@openrouter/sdk": "^1.5.142",
     "bcrypt": "^6.0.0",
     "cloudinary": "^1.25.1",
     "connect-mongo": "^3.2.0",
@@ -29,7 +29,7 @@
     "passport-local": "^1.0.0",
     "validator": "^13.6.0"
   },
-    "allowScripts": {
+  "allowScripts": {
     "bcrypt@6.0.0": true
   }
 }

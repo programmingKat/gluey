@@ -12,12 +12,12 @@ const MealSchema = new mongoose.Schema({
     }, 
     cloudinaryId:{
         type: String, 
-        require: true,
+        required: true,
     }, 
     createdAt: {
         type:Date, 
         default:Date.now,
-        require:true,
+        required:true,
     }
 })
 
