@@ -4,7 +4,6 @@ const Meal = require("../models/Meal");
 
 module.exports = {
   getIndex: (req, res) => {
-    openRouter();
     res.render("index.ejs");
   },
   home: (req, res) => {

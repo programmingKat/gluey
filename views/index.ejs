@@ -1,11 +1,18 @@
 <%- include('partials/header') -%>
 
-<main class="container">
-    <div class="row justify-content-around mt-5">
-        <a href="/login" class="col-3 btn btn-primary"> Login</a>
-        <a href="/signup" class="col-3 btn btn-primary">Signup</a>
-    </div>
-</main>
-    
 
-<%- include('partials/footer') -%>
+    <main class="container">
+        <div class="row justify-content-around mt-5">
+            <section class="col-6 mt-5">
+                <%- include('partials/loginForm') -%>
+                <%- include('partials/signUpForm') -%>
+            </section>
+            <button id ="showLogInButton" class="col-3 btn btn-primary">Login</button>
+            <button id = "showSignUpButton" class="col-3 btn btn-primary">Signup</button>
+            <!-- <a href="/login" class="col-3 btn btn-primary"> Login</a>
+            <a href="/signup" class="col-3 btn btn-primary">Signup</a> -->
+        </div>
+    </main>
+
+
+    <%- include('partials/footer') -%>

@@ -1,0 +1,28 @@
+<% if (locals.messages.errors) { %>
+    <% messages.errors.forEach( el=> { %>
+    <div class="alert alert-danger">
+    <%= el.msg %>
+    </div>
+    <% }) %>
+<% } %>
+
+<% if (locals.messages.info) { %>
+    <% messages.info.forEach( el=> { %>
+        <div class="alert alert-info">
+        <%= el.msg %>
+        </div>
+    <% }) %>
+<% } %>
+
+<form id="logInForm" action="/login" method="POST">
+    <div class="mb-3">
+        <label for="loginEmail" class="form-label">Email address</label>
+        <input type="email" class="form-control" id="loginEmail" name="email" />
+    </div>
+    <div class="mb-3">
+        <label for="loginInputPassword" class="form-label">Password</label>
+        <input type="password" class="form-control" id="loginInputPassword"
+            name="password" />
+    </div>
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
