@@ -4,7 +4,6 @@ const Meal = require("../models/Meal");
 
 module.exports = {
   getIndex: (req, res) => {
-    openRouter();
     res.render("index.ejs");
   },
   home: (req, res) => {
@@ -38,7 +37,8 @@ module.exports = {
       console.error(err);
     }
   },
-  getStreak:()=>{
+  getStreak:(req, res)=>{
+    res.render("streak.ejs");
   }
 };
 //open router fetch

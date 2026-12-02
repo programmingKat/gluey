@@ -3,11 +3,13 @@ const client = require("../config/openrouter")
 const Meal = require("../models/Meal");
 
 module.exports ={
-  getChildRegistration:()=>{
+  getChildRegistration:(req, res)=>{
+    res.render("childRegistration.ejs")
   },
   createChild:()=>{
   }, 
-  getChildren:()=>{
+  getChildren:(req, res)=>{
+    res.render("children.ejs")
   },
   updateChild:()=>{
   },
