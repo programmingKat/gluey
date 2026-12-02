@@ -1,18 +1,38 @@
 <%- include('partials/header') -%>
 <%- include('partials/parentNav') -%>
 <h1>Current children!</h1>
-<p>
-<% for(let i =0; i< children?.length; i++){%>
-    <section>
-        <strong>Child Nickname</strong>: <%= children[i].nickname %><br>
-        <strong>Child Birth Date</strong>: <%= children[i].birthDate %><br>
-        <!-- if pushing length -1 instead of 0  -->
-        <strong>Current Height</strong>: <%= children[i].height[0].height %> <a href="">📊</a><br>
-        <strong>Current Weight</strong>: <%= children[i].weight[0].weight %> <a href="">📊</a><br>
-        <strong>Diagnosis Date</strong>: <%= children[i].diagnosisDate %><br>
-        <strong>Insulin Therapy</strong>: <%= children[i].insulinTherapy %><br>
-        <strong>Glucose Units</strong>: <%= children[i].glucoseUnits %><br>
-        <a href="/child?id=<%=children[i]._id%>" class="btn btn-secondary">This Child</a>
-    </section>
-    <% } %>     
-</p>
+<section>
+    <ul>
+    <% for(let i =0; i< children?.length; i++){%>
+        <article class="card" style="width: 25rem">
+            <div>
+                <h4 class="card-header"><%= children[i].nickname %><br></h4>
+            <dl>
+                <dt>Child Birth Date:</dt>
+                <dd><%= children[i].birthDate %></dd>
+
+                <dt>Current Height:</dt>
+                <dd><%= children[i].height[0].height %> </dd>
+
+                <dt>Current Weight:</dt>
+                <dd><%= children[i].weight[0].weight %></dd>
+                <dt>Diagnosis Date</dt>
+                <dd></dd>
+                <dt>Insulin Therapy</dt>
+                <dd><%= children[i].insulinTherapy %></dd>
+                <dt>Glucose Units</dt>
+                <dd><%= children[i].glucoseUnits %></dd>
+          </dl>  
+                <div class="card-footer">
+                    <a href="/child?id=<%=children[i]._id%>" class="btn btn-secondary">This Child's View</a>
+                    <button class="btn btn-secondary">Edit Child</button>
+                </div>
+
+            </div>
+
+        </article>
+    <% } %>  
+    </ul>   
+
+</section>
+
