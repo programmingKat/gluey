@@ -1,6 +1,6 @@
 const mongoose = require("mongoose")
 
-const MealSchema = new mongoose.Schema({
+const MealLogSchema = new mongoose.Schema({
     mealName:{
         type: String,
         default: "not analyzed",
@@ -18,7 +18,14 @@ const MealSchema = new mongoose.Schema({
         type:Date, 
         default:Date.now,
         required:true,
+    },
+    childId:{
+        type: mongoose.Schema.Types.ObjectId, 
+        required: true, 
+    },
+    foodAnalysis:{
+        type : String,
     }
 })
 
-module.exports = mongoose.model("Meal", MealSchema)
+module.exports = mongoose.model("MealLog", MealLogSchema)

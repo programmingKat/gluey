@@ -1,6 +1,6 @@
 const client = require("../config/openrouter")
 const cloudinary = require("../middleware/cloudinary");
-const Meal = require("../models/Meal");
+const Meal = require("../models/MealLog");
 
 module.exports = {
   getIndex: (req, res) => {
@@ -36,6 +36,9 @@ module.exports = {
     } catch (err) {
       console.error(err);
     }
+  },
+  getProviders:(req, res)=>{
+    res.render("providers.ejs");
   },
   getStreak:(req, res)=>{
     res.render("streak.ejs");

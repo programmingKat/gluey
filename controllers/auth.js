@@ -124,11 +124,15 @@ exports.postSignup = (req, res, next) => {
 exports.postRegisterChild = (req, res, next) => {
 
   const child = new Child({
-    firstName: req.body.firstName,
-    lastName: req.body.lastName,
+    nickname: req.body.nickname,
     birthDate: req.body.birthDate,
     height: req.body.height,
-    weight: req.body.weight
+    weight: req.body.weight,
+    diagnosisDate: req.body.diagnosisDate,
+    insulinTherapy: req.body.insulinTherapy,
+    pills: req.body.pills,
+    glucoseUnits: req.body.glucoseUnits,
+    parent: req.body.parent,
   });
 
   child.save((err) => {

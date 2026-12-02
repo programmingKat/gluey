@@ -1,9 +1,9 @@
 const bcrypt = require("bcrypt");
 const mongoose = require("mongoose");
-
 const Child=require('./Child').schema
+
 const UserSchema = new mongoose.Schema({
-  children : [Child],
+  //children : [Child],
   firstName: { type: String, unique: false },
   lastName: { type: String, unique: false },
   email: { type: String, unique: true },

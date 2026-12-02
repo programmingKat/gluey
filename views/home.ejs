@@ -12,8 +12,8 @@
                         <strong>Last Name</strong>: <%= user.lastName %><br>
                         <strong>email</strong>: <%= user.email %><br>
                         <strong>role</strong>: <%= user.role %><br>
-
-                        <% for(let i =0; i< user.children.length; i++){%>
+<!--  -->
+                        <% for(let i =0; i< user?.children?.length; i++){%>
                             <section>
                                 <strong>Child First Name</strong>: <%= user.children[i].firstName %><br>
                                 <strong>Child Last Name</strong>: <%= user.children[i].lastName %><br>
