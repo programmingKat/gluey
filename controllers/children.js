@@ -10,8 +10,10 @@ module.exports = {
   },
   createChild: () => {
   },
-  getChildren: (req, res) => {
-    res.render("children.ejs", { user: req.user })
+  getChildren: async (req, res) => {
+    let children = await Child.find({ parent: { $in: req.user._id }})
+    console.log("children", children)
+    res.render("children.ejs", { user: req.user, children })
   },
   updateChild: () => {
   },
