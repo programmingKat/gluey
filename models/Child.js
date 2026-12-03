@@ -1,4 +1,3 @@
-const { ObjectId } = require("mongodb");
 const mongoose = require("mongoose");
 const Meal = require("./MealLog").schema;
 const Height = require("./Height");
@@ -13,7 +12,11 @@ const ChildSchema = new mongoose.Schema({
   insulinTherapy:{ type: String, unique: false }, 
   // pills: { type: String, unique: false }, 
   glucoseUnits: { type: String, unique: false }, 
-  parent:{ type: ObjectId, ref: "User", required : true},
+  parent:{ 
+    type: mongoose.Schema.Types.ObjectId, 
+    ref: "User", 
+    required : true
+  },
 });
 
 module.exports = mongoose.model("Child", ChildSchema);
