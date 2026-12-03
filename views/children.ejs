@@ -1,23 +1,35 @@
 <%- include('partials/header') -%>
 <%- include('partials/parentNav') -%>
-<h1>Current children!</h1>
+
 <section>
+    <h1>Current children!</h1>
     <ul>
     <% for(let i =0; i< children?.length; i++){%>
-        <article class="card" style="width: 25rem">
+        <article class="card" data-child-id="<%= children[i]._id %>" style="width: 25rem">
+            <h4 class="card-header"><%= children[i].nickname %><br></h4>
+            <form action="">
+                <div class="col-auto">
+                    <label for="birthDate">Child Birth Date:</label>
+                    <input type="date" readonly class="form-control-plaintext" id="birthDate" value="<%= children[i].birthDate.toLocaleDateString('en-CA') %>">
+                </div>
+                <div class="col-auto">
+                    <label for="height">Current Height:</label>
+                    <input type="number" readonly class="form-control-plaintext" id="height" value="<%= children[i].height[0].height %>">
+                </div>
+
+                <div class="col-auto">
+                    <label for="weight">Current Weight:</label>
+                    <input type="number" readonly class="form-control-plaintext" id="weight" value="<%= children[i].weight[0].weight %>">
+                </div>
+
+                <div class="col-auto">
+                    <label for="diagnosisDate">Diagnosis Date:</label>
+                    <input type="diagnosisDate" readonly class="form-control-plaintext" id="diagnosisDate" value="<%= children[i].diagnosisDate.toLocaleDateString('en-CA') %>">
+                </div>
+            </form>
             <div>
-                <h4 class="card-header"><%= children[i].nickname %><br></h4>
+                
             <dl>
-                <dt>Child Birth Date:</dt>
-                <dd><%= children[i].birthDate %></dd>
-
-                <dt>Current Height:</dt>
-                <dd><%= children[i].height[0].height %> </dd>
-
-                <dt>Current Weight:</dt>
-                <dd><%= children[i].weight[0].weight %></dd>
-                <dt>Diagnosis Date</dt>
-                <dd></dd>
                 <dt>Insulin Therapy</dt>
                 <dd><%= children[i].insulinTherapy %></dd>
                 <dt>Glucose Units</dt>
@@ -25,7 +37,8 @@
           </dl>  
                 <div class="card-footer">
                     <a href="/child?id=<%=children[i]._id%>" class="btn btn-secondary">This Child's View</a>
-                    <button class="btn btn-secondary">Edit Child</button>
+                    <button class="btn btn-secondary childEdit">Edit Child</button>
+                    <button class="btn btn-secondary saveChildEdit">Save Edits</button>
                 </div>
 
             </div>
@@ -35,4 +48,4 @@
     </ul>   
 
 </section>
-
+<script src="/childEdit.js"></script>
