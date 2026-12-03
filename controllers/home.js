@@ -1,19 +1,24 @@
 const client = require("../config/openrouter")
 const cloudinary = require("../middleware/cloudinary");
 const Meal = require("../models/MealLog");
+const Child = require("../models/Child");
 
 module.exports = {
-  getIndex: (req, res) => {
+  getIndex: async (req, res) => {
     res.render("index.ejs");
   },
-  home: (req, res) => {
-    res.render("home.ejs", {user: req.user});
+  home: async (req, res) => {
+    console.log(req.user._id)
+    let children = await Child.find({ parent: { $in: req.user._id } })
+    console.log("children", children)
+    console.log("this is a home")
+    res.render("home.ejs", {user: req.user, children: children??[]});
   },
   child: (req, res) => {
     res.render("childHome.ejs", {user: req.user, childId: req.query.id});
   },
   meals: (req, res) => {
-    res.render("mealLog.ejs", {user: req.user, childId: req.query.id});
+    res.render("meals.ejs", {user: req.user, childId: req.query.id});
   },
   moods:(req, res) => {
     res.render("childMood.ejs", {user: req.user, childId: req.query.id});

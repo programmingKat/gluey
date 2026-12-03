@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 const authController = require("../controllers/auth");
 const homeController = require("../controllers/home");
+const mealsController = require("../controllers/meals");
 const childrenController = require("../controllers/children")
 
 //const postsController = require("../controllers/posts");
@@ -20,6 +21,8 @@ router.get("/meals", ensureAuth, homeController.meals );
 router.post("/meals", ensureAuth, homeController.postMeal);
 
 router.get("/moods", ensureAuth, homeController.moods );
+router.get("/newMeal", ensureAuth, mealsController.newMeal );
+
 
 router.get("/providers",ensureAuth, homeController.getProviders )
 router.get("/childRegistration", ensureAuth, childrenController.getChildRegistration);

@@ -1,1 +1,32 @@
+<%- include('partials/header') -%>
+<%- include('partials/parentNav') -%>
 <h1>new meal!</h1>
+<form action="">
+    <fieldset>
+    <legend>Type of Food</legend>
+        <div>
+            <input type="radio" id="meal" name="foodType" value="meal" />
+            <label for="meal">Meal</label>
+        </div>
+        <div>
+            <input type="radio" id="snack" name="foodType" value="snack" />
+            <label for="snack">Snack</label>
+        </div>
+
+        <div>
+            <label for="foodName">Name of this food? </label>
+            <input type="string" id="foodName" name="foodName" placeholder="Food/Snack Name"/>
+        </div>
+
+        <div>
+            <label for="carbsPerPortion">How many carbs are in 1 portion?</label>
+            <input type="string" id="carbsPerPortion" name="carbsPerPortion" placeholder="Total Carbs per portion"/>
+        </div>
+
+        <div>
+            <label for="portionSize">How much is one portion?</label>
+            <input type="string" id="portionSize" name="portionSize" placeholder="grams / portion"/>
+        </div>
+    </fieldset>
+    <button class="btn btn-secondary" type="submit">Save Meal</button>
+</form>
