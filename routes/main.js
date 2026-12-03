@@ -24,6 +24,7 @@ router.get("/moods", ensureAuth, homeController.moods );
 router.get("/providers",ensureAuth, homeController.getProviders )
 router.get("/childRegistration", ensureAuth, childrenController.getChildRegistration);
 router.post("/registerChild", childrenController.postRegisterChild);
+router.put("/childEdit/:childId", childrenController.updateChild)
 
 router.get("/login", authController.getLogin);
 router.post("/login", authController.postLogin);

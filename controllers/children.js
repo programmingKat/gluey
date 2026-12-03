@@ -11,11 +11,35 @@ module.exports = {
   createChild: () => {
   },
   getChildren: async (req, res) => {
-    let children = await Child.find({ parent: { $in: req.user._id }})
+    let children = await Child.find({ parent: { $in: req.user._id } })
     console.log("children", children)
     res.render("children.ejs", { user: req.user, children })
   },
-  updateChild: () => {
+  updateChild: async (req, res) => {
+    console.log(req.params)
+    try {
+      await Child.findOneAndUpdate(
+        { _id: req.params.childId },
+        {
+          $set: {
+            nickname: req.body.nickname,
+            birthDate: req.body.birthDate,
+            diagnosisDate: req.body.diagnosisDate,
+            insulinTherapy: req.body.insulinTherapy,
+            // pills: req.body.pills,
+            glucoseUnits: req.body.glucoseUnits,
+          },
+          $push:{
+            height: { height: Number(req.body.height), date: Date.now()},
+            weight: { weight: Number(req.body.weight), date: Date.now()},
+
+          }
+        }
+      );
+      res.redirect(`/children`);
+    } catch (err) {
+      console.log(err);
+    }
   },
   getChildLogs: () => {
   },
@@ -25,8 +49,8 @@ module.exports = {
     const child = new Child({
       nickname: req.body.nickname,
       birthDate: req.body.birthDate,
-      height: [{height: Number(req.body.height), heightUnit:req.body.heightUnit}],
-      weight: [{weight: Number(req.body.weight), weightUnit:req.body.weightUnit}],
+      height: [{ height: Number(req.body.height), heightUnit: req.body.heightUnit }],
+      weight: [{ weight: Number(req.body.weight), weightUnit: req.body.weightUnit }],
       diagnosisDate: req.body.diagnosisDate,
       insulinTherapy: req.body.insulinTherapy,
       // pills: req.body.pills,

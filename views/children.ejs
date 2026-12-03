@@ -1,51 +1,85 @@
 <%- include('partials/header') -%>
-<%- include('partials/parentNav') -%>
+    <%- include('partials/parentNav') -%>
 
-<section>
-    <h1>Current children!</h1>
-    <ul>
-    <% for(let i =0; i< children?.length; i++){%>
-        <article class="card" data-child-id="<%= children[i]._id %>" style="width: 25rem">
-            <h4 class="card-header"><%= children[i].nickname %><br></h4>
-            <form action="">
-                <div class="col-auto">
-                    <label for="birthDate">Child Birth Date:</label>
-                    <input type="date" readonly class="form-control-plaintext" id="birthDate" value="<%= children[i].birthDate.toLocaleDateString('en-CA') %>">
-                </div>
-                <div class="col-auto">
-                    <label for="height">Current Height:</label>
-                    <input type="number" readonly class="form-control-plaintext" id="height" value="<%= children[i].height[0].height %>">
-                </div>
+        <section>
+            <h1>Current children!</h1>
+            <ul>
+                <% for(let i=0; i< children?.length; i++){%>
+                    <article class="card" data-child-id="<%= children[i]._id %>" style="width: 25rem">
+                        <form action="/childEdit/<%= children[i]._id %>?_method=PUT" method="POST">
+                            <div class="card-header">
+                                <!-- <label for="nickname">Nickname:</label> -->
+                                <input type="text" readonly class="form-control-plaintext" name="nickname" id="nickname"
+                                    value="<%= children[i].nickname %>">
+                            </div>
+                            <div class="col-auto">
+                                <label for="birthDate">Child Birth Date:</label>
+                                <input type="date" readonly class="form-control-plaintext" name="birthDate"
+                                    id="birthDate" value="<%= children[i].birthDate.toLocaleDateString('en-CA') %>">
+                            </div>
+                            <div class="col-auto">
+                                <label for="height">Current Height:</label>
+                                <input type="number" readonly class="form-control-plaintext" name="height" id="height"
+                                    value="<%= children[i].height[children[i].height.length-1].height %>">
+                            </div>
 
-                <div class="col-auto">
-                    <label for="weight">Current Weight:</label>
-                    <input type="number" readonly class="form-control-plaintext" id="weight" value="<%= children[i].weight[0].weight %>">
-                </div>
+                            <div class="col-auto">
+                                <label for="weight">Current Weight:</label>
+                                <input type="number" readonly class="form-control-plaintext" name="weight" id="weight"
+                                    value="<%= children[i].weight[children[i].weight.length-1].weight %>">
+                            </div>
 
-                <div class="col-auto">
-                    <label for="diagnosisDate">Diagnosis Date:</label>
-                    <input type="diagnosisDate" readonly class="form-control-plaintext" id="diagnosisDate" value="<%= children[i].diagnosisDate.toLocaleDateString('en-CA') %>">
-                </div>
-            </form>
-            <div>
-                
-            <dl>
-                <dt>Insulin Therapy</dt>
-                <dd><%= children[i].insulinTherapy %></dd>
-                <dt>Glucose Units</dt>
-                <dd><%= children[i].glucoseUnits %></dd>
-          </dl>  
-                <div class="card-footer">
-                    <a href="/child?id=<%=children[i]._id%>" class="btn btn-secondary">This Child's View</a>
-                    <button class="btn btn-secondary childEdit">Edit Child</button>
-                    <button class="btn btn-secondary saveChildEdit">Save Edits</button>
-                </div>
+                            <div class="col-auto">
+                                <label for="diagnosisDate">Diagnosis Date:</label>
+                                <input type="date" readonly class="form-control-plaintext" name="diagnosisDate"
+                                    id="diagnosisDate"
+                                    value="<%= children[i].diagnosisDate.toLocaleDateString('en-CA') %>">
+                            </div>
 
-            </div>
+                            <fieldset class="form-check">
+                                <legend>Insulin Therapy</legend>
+                                <div>
+                                    <input type="radio" id="insulinSyringes" name="insulinTherapy" value="syringes" <%= children[i].insulinTherapy=="syringes"?" checked":"" %>/>
+                                    <label for="insulinSyringes">Syringes</label>
+                                </div>
 
-        </article>
-    <% } %>  
-    </ul>   
+                                <div>
+                                    <input type="radio" id="insulinPens" name="insulinTherapy" value="pens" <%= children[i].insulinTherapy=="pens"?" checked":"" %>/>
+                                    <label for="insulinPens">Pens</label>
+                                </div>
+                                <div>
+                                    <input type="radio" id="insulinSmartPens" name="insulinTherapy" value="smartPens" <%= children[i].insulinTherapy=="smartPens"?" checked":"" %>/>
+                                    <label for="insulinSmartPens">Smart Pens</label>
+                                </div>
+                                <div>
+                                    <input type="radio" id="insulinPumps" name="insulinTherapy" value="pumps" <%= children[i].insulinTherapy=="pumps"?" checked":"" %>/>
+                                    <label for="insulinPumps">Insulin Pumps</label>
+                                </div>
+                            </fieldset>
 
-</section>
-<script src="/childEdit.js"></script>
+                            <fieldset>
+                                <legend>Glucose Units</legend>
+                                    <div>
+                                        <input type="radio" id="mgdL" name="glucoseUnits" value="mgdL" <%= children[i].glucoseUnits=="mgdL"?" checked":"" %>/>
+                                        <label for="mgdL">mg/dL</label>
+                                    </div>
+                                    <div>
+                                        <input type="radio" id="mmolL" name="glucoseUnits" value="mmolL" <%= children[i].glucoseUnits=="mmolL"?" checked":"" %>/>
+                                        <label for="mmolL">mmol/L</label>
+                                    </div>
+                            </fieldset>
+                                <div class="card-footer">
+                                    <a href="/child?id=<%=children[i]._id%>" class="btn btn-secondary">This Child's
+                                        View</a>
+                                    <button type="button" class="btn btn-secondary childEdit">Edit Child</button>
+                                    <button type="submit" class="btn btn-secondary childSave visually-hidden">Save Edits</button>
+                                </div>
+
+
+                        </form>
+                    </article>
+                    <% } %>
+            </ul>
+
+        </section>
+        <script src="/childEdit.js"></script>
