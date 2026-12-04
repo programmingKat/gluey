@@ -1,45 +1,91 @@
 <%- include('partials/header') -%>
 <%- include('partials/parentNav') -%>
 
+<main class="container py-4">
 
-        <!-- LOCAL INFORMATION -->
-        <div class="col-sm-6">
-            <div class="well">
-                <h3></span> Welcome Back</h3>
-
-                <% if (user.email) { %>
-
-              <a type="button" href="/meals" class="btn btn-secondary">Meals</a>
-  
-
-                    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-                    <script>
-                    
-                    const childrenData = <%- JSON.stringify(children) %>;
-
-                </script>
-                <canvas id="myChart"></canvas>
-                <% } %>
-            </div>
-        </div>
-        <div class="dropdown">
-            <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-                <%= children[0].nickname %>
-            </button>
-        <div>
-
+<!-- 1. Row: child picker + child view -->
+<div class="row g-2 mb-3">
+  <div class="col-8">
+    <div class="dropdown">
+        <button class="btn btn-primary dropdown-toggle w-100 d-flex justify-content-between align-items-center"
+        type="button" id="childPicker" data-bs-toggle="dropdown" aria-expanded="false">
+        <%= children[0]?.nickname ?? "Select a child" %>
+        </button>
+      <ul class="dropdown-menu w-100" aria-labelledby="childPicker">
+        <% children.forEach(child => { %>
+          <li>
+            <a class="dropdown-item" href="#" data-id="<%= child._id %>"><%= child.nickname %></a>
+            </li>
+        <% }) %>
+      </ul>
+    </div>
+  </div>
+  <div class="col-4">
+    <a id="childViewLink" href="/child?id=<%= children[0]?._id %>"
+        class="btn btn-outline-secondary w-100">
+    <i class="fas fa-eye"></i> Child view
+    </a>
+  </div>
 </div>
 
-
-
-
-    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-        <% for(let i=0; i< children?.length; i++){%>
-            <li><a class="dropdown-item" href="#"><%= children[i].nickname %></a></li>
-        <% } %>
-    </ul>
+<div class="row g-2 mb-3">
+        <div class="col-4">
+            <a href="/meals" class="btn btn-secondary w-100">Meals</a>
+        </div>
+        <div class="col-4">
+            <a href="/newMeal" class="btn btn-outline-secondary w-100">New meal</a>
+        </div>
+        <div class="col-4">
+            <a href="/plan" class="btn btn-outline-secondary w-100">Plan today</a>
+        </div>
     </div>
-<a href="/childRegistration" class="col-3 btn btn-primary">Register Child</a>
+  <!-- 3. Last update by child -->
 
+<!-- 4. Charts -->
+
+<div class="row g-3">
+  <div class="col-12 col-lg-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <h2 class="h5 card-title">Carbs today</h2>
+        <canvas id="mealChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <h2 class="h5 card-title">Moods today</h2>
+        <canvas id="moodChart"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-lg-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <h2 class="h5 card-title">Weight</h2>
+        <canvas id="weightChart"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-lg-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <h2 class="h5 card-title">Height</h2>
+        <canvas id="heightChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <canvas id="myChart"></canvas>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const childrenData = <%- JSON.stringify(children) %>;
+</script>
 <script src="/home.js"></script>
 <%- include('partials/footer') -%>
