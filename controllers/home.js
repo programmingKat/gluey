@@ -21,9 +21,11 @@ module.exports = {
     res.render("childMood.ejs", {user: req.user, childId: req.query.id});
   },
 
+
   getProviders:(req, res)=>{
     res.render("providers.ejs");
   },
+
   getStreak:(req, res)=>{
     res.render("streak.ejs");
   }

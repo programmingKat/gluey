@@ -1,5 +1,7 @@
 <%- include('partials/header') -%>
 <%- include('partials/parentNav') -%>
+
+
         <!-- LOCAL INFORMATION -->
         <div class="col-sm-6">
             <div class="well">
@@ -14,25 +16,30 @@
                         <strong>role</strong>: <%= user.role %><br>
 
 <!--  -->               <a type="button" href="/meals" class="btn btn-primary">Meals</a>
-                        <% for(let i =0; i< user?.children?.length; i++){%>
-                            <section>
-                                <strong>Child First Name</strong>: <%= user.children[i].firstName %><br>
-                                <strong>Child Last Name</strong>: <%= user.children[i].lastName %><br>
-                                <strong>Child Birth Date</strong>: <%= user.children[i].birthDate %><br>
-                                <strong>Child Height</strong>: <%= user.children[i].height %><br>
-                                <strong>Child Weight</strong>: <%= user.children[i].weight %><br>
-                                <a href="/child?id=<%=user.children[i]._id%>">This Child</a>
-                            </section>
-                        <% } %>     
+  
+
                     </p>
+                    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+                    <script>
+                    
+                    const childrenData = <%- JSON.stringify(children) %>;
+
+                </script>
+                <canvas id="myChart"></canvas>
                 <% } %>
             </div>
         </div>
         <div class="dropdown">
+            <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                Dropdown button
+            </button>
+        <div>
 
-    <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-        Dropdown button
-    </button>
+</div>
+
+
+
+
     <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
         <% for(let i=0; i< children?.length; i++){%>
             <li><a class="dropdown-item" href="#"><%= children[i].nickname %></a></li>
@@ -42,5 +49,5 @@
 <a href="/logout" class="col-3 btn btn-primary">Logout</a>
 <a href="/childRegistration" class="col-3 btn btn-primary">Register Child</a>
 
-    
+<script src="/home.js"></script>
 <%- include('partials/footer') -%>
