@@ -5,20 +5,13 @@
         <!-- LOCAL INFORMATION -->
         <div class="col-sm-6">
             <div class="well">
-                <h3><span class="fa fa-user"></span> Local</h3>
+                <h3></span> Welcome Back</h3>
 
                 <% if (user.email) { %>
-                    <p>
-                        <strong>id</strong>: <%= user._id %><br>
-                        <strong>First Name</strong>: <%= user.firstName %><br>
-                        <strong>Last Name</strong>: <%= user.lastName %><br>
-                        <strong>email</strong>: <%= user.email %><br>
-                        <strong>role</strong>: <%= user.role %><br>
 
-<!--  -->               <a type="button" href="/meals" class="btn btn-primary">Meals</a>
+              <a type="button" href="/meals" class="btn btn-secondary">Meals</a>
   
 
-                    </p>
                     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
                     <script>
                     
@@ -31,7 +24,7 @@
         </div>
         <div class="dropdown">
             <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-                Dropdown button
+                <%= children[0].nickname %>
             </button>
         <div>
 
@@ -46,7 +39,6 @@
         <% } %>
     </ul>
     </div>
-<a href="/logout" class="col-3 btn btn-primary">Logout</a>
 <a href="/childRegistration" class="col-3 btn btn-primary">Register Child</a>
 
 <script src="/home.js"></script>

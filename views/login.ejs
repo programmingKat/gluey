@@ -1,39 +1,38 @@
 <%- include('partials/header') -%>
 
-<main class="container">
-  <div class="row justify-content-center">
-    <section class="col-6 mt-5">
-      <% if (locals.messages.errors) { %> <% messages.errors.forEach( el => { %>
-      <div class="alert alert-danger"><%= el.msg %></div>
-      <% }) %> <% } %> <% if (locals.messages.info) { %> <%
-      messages.info.forEach( el => { %>
-      <div class="alert alert-info"><%= el.msg %></div>
-      <% }) %> <% } %>
-      <form action="/login" method="POST">
-        <div class="mb-3">
-          <label for="exampleInputEmail1" class="form-label"
-            >Email address</label
-          >
-          <input
-            type="email"
-            class="form-control"
-            id="exampleInputEmail1"
-            aria-describedby="emailHelp"
-            name="email"
-          />
-        </div>
-        <div class="mb-3">
-          <label for="exampleInputPassword1" class="form-label">Password</label>
-          <input
-            type="password"
-            class="form-control"
-            id="exampleInputPassword1"
-            name="password"
-          />
-        </div>
-        <button type="submit" class="btn btn-primary">Submit</button>
-      </form>
-    </section>
+<main class="landing container-fluid min-vh-100 d-flex align-items-center">
+  <div class="row w-100 justify-content-end">
+    <div class="col-12 col-md-6 col-lg-5">
+      <section class="card p-4 p-md-5">
+        <h1 class="mb-4">Log in</h1>
+
+        <% if (locals.messages.errors) { %>
+          <% messages.errors.forEach(el => { %>
+            <div class="alert alert-danger"><%= el.msg %></div>
+          <% }) %>
+        <% } %>
+        <% if (locals.messages.info) { %>
+          <% messages.info.forEach(el => { %>
+            <div class="alert alert-info"><%= el.msg %></div>
+          <% }) %>
+        <% } %>
+
+        <form action="/login" method="POST">
+          <div class="mb-3">
+            <label for="loginEmail" class="form-label">Email address</label>
+            <input type="email" class="form-control" id="loginEmail" name="email" autocomplete="email" required />
+          </div>
+          <div class="mb-4">
+            <label for="loginPassword" class="form-label">Password</label>
+            <input type="password" class="form-control" id="loginPassword" name="password" autocomplete="current-password" required />
+          </div>
+          <div class="d-grid gap-3">
+            <button type="submit" class="btn btn-primary btn-lg">Log in</button>
+            <a href="/signup" class="btn btn-outline-primary btn-lg">Sign up</a>
+          </div>
+        </form>
+      </section>
+    </div>
   </div>
 </main>
 

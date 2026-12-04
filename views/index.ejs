@@ -1,11 +1,19 @@
 <%- include('partials/header') -%>
 
-<main class="container">
-    <div class="row justify-content-around mt-5">
-        <a href="/login" class="col-3 btn btn-primary"> Login</a>
-        <a href="/signup" class="col-3 btn btn-primary">Signup</a>
+<main class="landing container-fluid min-vh-100 d-flex align-items-center">
+  <div class="row w-100 justify-content-end">
+    <!-- col-lg-5 = ~40% on large screens, full width on phones -->
+    <div class="col-12 col-md-6 col-lg-5">
+      <div class="card p-4 p-md-5">
+        <h1 class="mb-2">Gluey</h1>
+        <p class="mb-4">Food & mood tracking for kids with T1D.</p>
+        <div class="d-grid gap-3">
+          <a href="/login" class="btn btn-primary btn-lg">Log in</a>
+          <a href="/signup" class="btn btn-outline-primary btn-lg">Sign up</a>
+        </div>
+      </div>
     </div>
+  </div>
 </main>
-    
 
 <%- include('partials/footer') -%>
