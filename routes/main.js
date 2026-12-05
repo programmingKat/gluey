@@ -27,6 +27,7 @@ router.post("/meals", ensureAuth, mealsController.createMeal);
 router.get("/moods", ensureAuth, homeController.moods );
 router.get("/newMeal", ensureAuth, mealsController.newMeal );
 
+router.get("/plan", ensureAuth, mealsController.getPlan)
 
 router.get("/providers",ensureAuth, homeController.getProviders )
 router.get("/childRegistration", ensureAuth, childrenController.getChildRegistration);

@@ -15,7 +15,7 @@ module.exports = {
         //api call to manual food api
     },
     createMeal: (req, res) => {
-        console.log("ahh")
+        //console.log("ahh")
         console.log(req.body)
         const meal = new Meal({
             ...req.body,
@@ -33,7 +33,8 @@ module.exports = {
     },
     deleteMeal: () => {
     },
-    getPlan: () => {
+    getPlan: (req, res) => {
+        res.render("plan.ejs")
     },
     savePlan: () => {
     },

@@ -1,21 +1,70 @@
 <%- include('partials/header') -%>
 <%- include('partials/parentNav') -%>
-<h1>meals page</h1>
 
-<a type="button" href="/newMeal" class="btn btn-primary">Create New Meal</a>
+<%
+  const mealList = meals.filter(m => m.foodType === "meal");
+  const snackList = meals.filter(m => m.foodType === "snack");
+%>
 
-<h3>Existing Meals</h3>
-<!-- pass meals in the controller? route?
-create array from meals
-loop through below -->
-<% for(let i=0; i< meals.length; i++){%>
-        <div class="card">
-            <div class="card-body">
-                <%= meals[i].foodName %>
+<main class="container py-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Meals</h1>
+    <a href="/newMeal" class="btn btn-primary">+ New meal</a>
+  </div>
+
+
+  <section class="mb-4">
+    <h2 class="h5">Existing meals</h2>
+    <% if (mealList.length) { %>
+      <ul class="list-group">
+        <% mealList.forEach(meal => { %>
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span><%= meal.foodName %></span>
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge bg-secondary"><%= meal.carbsPerPortion %>g</span>
+              <button class="btn btn-sm btn-outline-secondary" aria-label="Edit <%= meal.foodName %>">
+                <i class="fas fa-pen"></i>
+              </button>
+              <button class="btn btn-sm btn-outline-danger" aria-label="Delete <%= meal.foodName %>">
+                <i class="fas fa-trash"></i>
+              </button>
             </div>
-        </div>
-<% } %>    
-<h4>Existing Snacks</h4>
+          </li>
+        <% }) %>
+      </ul>
+    <% } else { %>
+      <p class="text-muted">No meals yet.</p>
+    <% } %>
+  </section>
 
 
-<a type="button" href="/newMeal" class="btn btn-primary">Assign Meals</a>
+  <section class="mb-4">
+    <h2 class="h5">Existing snacks</h2>
+    <% if (snackList.length) { %>
+      <ul class="list-group">
+        <% snackList.forEach(snack => { %>
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span><%= snack.foodName %></span>
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge bg-secondary"><%= snack.carbsPerPortion %>g</span>
+              <button class="btn btn-sm btn-outline-secondary" aria-label="Edit <%= snack.foodName %>">
+                <i class="fas fa-pen"></i>
+              </button>
+              <button class="btn btn-sm btn-outline-danger" aria-label="Delete <%= snack.foodName %>">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </li>
+        <% }) %>
+      </ul>
+    <% } else { %>
+      <p class="text-muted">No snacks yet.</p>
+    <% } %>
+  </section>
+
+  <a href="/plan" class="btn btn-outline-primary">Assign meals</a>
+
+</main>
+
+<%- include('partials/footer') -%>

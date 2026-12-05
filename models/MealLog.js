@@ -23,9 +23,6 @@ const MealLogSchema = new mongoose.Schema({
         type: mongoose.Schema.Types.ObjectId, 
         required: true, 
     },
-    foodAnalysis:{
-        type : String,
-    }
 })
 
 module.exports = mongoose.model("MealLog", MealLogSchema)

@@ -1,36 +1,54 @@
 <%- include('partials/header') -%>
 <%- include('partials/parentNav') -%>
-<h1>new meal!</h1>
-      <form class="d-flex" role="search">
-        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
-        <button class="btn btn-outline-success" type="submit">Search</button>
+
+<main class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+
+      <h1 class="h3 mb-4">New meal</h1>
+
+      <form class="d-flex mb-4" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search foods" aria-label="Search foods" />
+        <button class="btn btn-outline-secondary" type="submit">Search</button>
       </form>
-<form action="/meals" method="POST">
-    <fieldset>
-    <legend>Type of Food</legend>
-        <div>
-            <input type="radio" id="meal" name="foodType" value="meal" />
-            <label for="meal">Meal</label>
-        </div>
-        <div>
-            <input type="radio" id="snack" name="foodType" value="snack" />
-            <label for="snack">Snack</label>
+
+      <form action="/meals" method="POST" class="card p-4">
+        <fieldset class="mb-3">
+          <legend class="form-label fs-6 fw-bold">Type of food</legend>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" id="meal" name="foodType" value="meal" required />
+            <label class="form-check-label" for="meal">Meal</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" id="snack" name="foodType" value="snack" />
+            <label class="form-check-label" for="snack">Snack</label>
+          </div>
+        </fieldset>
+
+        <div class="mb-3">
+          <label for="foodName" class="form-label">Name of this food</label>
+          <input type="text" class="form-control" id="foodName" name="foodName" placeholder="Turkey sandwich" required />
         </div>
 
-        <div>
-            <label for="foodName">Name of this food? </label>
-            <input type="string" id="foodName" name="foodName" placeholder="Food/Snack Name"/>
+        <div class="row g-3 mb-4">
+          <div class="col-6">
+            <label for="carbsPerPortion" class="form-label">Carbs per portion (g)</label>
+            <input type="number" class="form-control" id="carbsPerPortion" name="carbsPerPortion" min="0" required />
+          </div>
+          <div class="col-6">
+            <label for="portionSize" class="form-label">Portion size (g)</label>
+            <input type="number" class="form-control" id="portionSize" name="portionSize" min="0" />
+          </div>
         </div>
 
-        <div>
-            <label for="carbsPerPortion">How many carbs are in 1 portion?</label>
-            <input type="string" id="carbsPerPortion" name="carbsPerPortion" placeholder="Total Carbs per portion"/>
+        <div class="d-flex gap-2">
+          <button class="btn btn-primary" type="submit">Save meal</button>
+          <a href="/meals" class="btn btn-outline-secondary">Cancel</a>
         </div>
+      </form>
 
-        <div>
-            <label for="portionSize">How much is one portion?</label>
-            <input type="string" id="portionSize" name="portionSize" placeholder="grams / portion"/>
-        </div>
-    </fieldset>
-    <button class="btn btn-secondary" type="submit">Save Meal</button>
-</form>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') -%>

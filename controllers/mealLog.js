@@ -25,16 +25,16 @@ module.exports = {
             // req.query.childId
             const result = await cloudinary.uploader.upload(req.body.imageData, { resource_type: "image" });
             console.log(req.query)
-            const mealLog = await MealLog.create({
+            const mealLog = new MealLog({
                 image: result.secure_url,
                 cloudinaryId: result.public_id,
                 childId: req.query.childId
             });
-            let openRouterResponse = openRouter('https://www.tasteofhome.com/wp-content/uploads/2018/01/Homemade-Pizza_EXPS_FT23_376_EC_120123_3.jpg')
-            console.log(mealLog);
+            let openRouterResponse = await openRouter('https://www.tasteofhome.com/wp-content/uploads/2018/01/Homemade-Pizza_EXPS_FT23_376_EC_120123_3.jpg')
             mealLog.foodAnalysis = openRouterResponse
-            await mealLog.save()
-            ("Meal has been added!");
+            console.log(mealLog);
+            await mealLog.save();
+            console.log("Meal has been added!");
             res.redirect("/streak");
         } catch (err) {
             console.error(err);

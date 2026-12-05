@@ -1,29 +1,42 @@
-let chart 
+let weightChart, heightChart 
 
-document.querySelector(".dropdown-menu").addEventListener("click", (e) => {
+function selectChild(e){
     const item = e.target.closest(".dropdown-item")
     if (!item) return;
     document.getElementById("childViewLink").href = `/child?id=${item.dataset.id}`;
     const selectedValue = item?.dataset.value ?? item.textContent.trim();
     document.querySelector(".dropdown-toggle").textContent = item.textContent.trim()
-    if (chart) chart.destroy()
-    createChart(selectedValue)
-})
+    if (heightChart) heightChart.destroy()
+    if (weightChart) weightChart.destroy();
+    createWeightChart(selectedValue);
+    createHeightChart(selectedValue);
+}
 
-function createChart(selectedChild) {
-    console.log(selectedChild)
+document.querySelector(".dropdown-menu").addEventListener("click", selectChild)
+selectChild({target: document.querySelector(".dropdown-item")})
+//seperate out later
+//createLineChart
+//function createLineChart(selectedChild, chartSelector){
+//}
+//drawWeightChart
+
+function createWeightChart(selectedChild) {
+    //console.log(selectedChild)
     const ctx = document.getElementById('weightChart');
     const currentChild = childrenData.find(i=> i.nickname == selectedChild)
     const values = currentChild.weight.map(i=>i.weight)
     const labels = currentChild.weight.map(i=>i.date)
-    chart = new Chart(ctx, {
-        type: 'bar',
+    weightChart = new Chart(ctx, {
+        type: 'line',
         data: {
             labels: labels,
             datasets: [{
                 label: 'Weight in Kg',
                 data: values,
-                borderWidth: 1
+                borderWidth: 1,
+                fill: false,
+                borderColor: 'rgb(75, 192, 192)',
+                tension: 0.1,
             }]
         },
         options: {
@@ -37,3 +50,31 @@ function createChart(selectedChild) {
 }    
 
 
+function createHeightChart(selectedChild) {
+    //console.log(selectedChild)
+    const ctx = document.getElementById('heightChart');
+    const currentChild = childrenData.find(i=> i.nickname == selectedChild)
+    const values = currentChild.height.map(i=>i.height)
+    const labels = currentChild.height.map(i=>i.date)
+    heightChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Height in m',
+                data: values,
+                borderWidth: 1,
+                fill: false,
+                borderColor: 'rgb(75, 192, 192)',
+                tension: 0.1,
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+}  

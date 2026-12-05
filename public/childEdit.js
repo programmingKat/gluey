@@ -6,7 +6,7 @@ const saveButtons = document.getElementsByClassName("childSave");
 // show save edits button
 for (const editButton of editButtons) {
     editButton.addEventListener("click", (e)=> {
-        console.log(e.target.closest("article").dataset.childId)
+        //console.log(e.target.closest("article").dataset.childId)
         for (const inputEl of e.target.closest("article").querySelectorAll("input") ){
             inputEl.removeAttribute('readonly');
         }
