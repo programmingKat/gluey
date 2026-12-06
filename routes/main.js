@@ -3,6 +3,7 @@ const router = express.Router();
 const authController = require("../controllers/auth");
 const homeController = require("../controllers/home");
 const mealLogController = require("../controllers/mealLog");
+const moodLogController = require("../controllers/moodLog")
 const mealsController = require("../controllers/meals");
 const childrenController = require("../controllers/children")
 
@@ -23,8 +24,9 @@ router.post("/mealLog", ensureAuth, mealLogController.postMealLog)
 
 router.get("/meals", ensureAuth, mealsController.getMeals);
 router.post("/meals", ensureAuth, mealsController.createMeal);
+router.delete("/meals", ensureAuth, mealsController.deleteMeal);
 
-router.get("/moods", ensureAuth, homeController.moods );
+router.get("/moodLog/:childId", ensureAuth, moodLogController.getMoodLog );
 router.get("/newMeal", ensureAuth, mealsController.newMeal );
 
 router.get("/plan", ensureAuth, mealsController.getPlan)

@@ -26,7 +26,7 @@ module.exports = {
             //future promise.All
             const result = await cloudinary.uploader.upload(req.body.imageData, { resource_type: "image" });
             //result.secure_url
-            let openRouterResponse = await openRouter("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKU74FiU4bOXWTwEiPCU7IeVL0FbiOinLMW9X1YupC_A&s=10")
+            let openRouterResponse = await openRouter(result.secure_url)
             console.log(req.query)
             const meal = await Meal.create({...openRouterResponse, parent: req.user._id})
             const mealLog = new MealLog({

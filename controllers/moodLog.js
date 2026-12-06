@@ -4,6 +4,7 @@ const Meal = require("../models/Meal");
 
 module.exports = {
     getMoodLog: (req, res) => {
+        res.render("moodLog.ejs")
     },
     analyzeMood: (req, res) => {
     },

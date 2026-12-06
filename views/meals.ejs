@@ -23,10 +23,10 @@
             <span><%= meal.foodName %></span>
             <div class="d-flex align-items-center gap-2">
               <span class="badge bg-secondary"><%= meal.carbsPerPortion %>g</span>
-              <button class="btn btn-sm btn-outline-secondary" aria-label="Edit <%= meal.foodName %>">
+              <button class="btn btn-sm btn-outline-secondary edit-buttons" aria-label="Edit <%= meal.foodName %>">
                 <i class="fas fa-pen"></i>
               </button>
-              <button class="btn btn-sm btn-outline-danger" aria-label="Delete <%= meal.foodName %>">
+              <button class="btn btn-sm btn-outline-danger delete-buttons" data-meal-id="<%= meal._id %>" aria-label="Delete <%= meal.foodName %>">
                 <i class="fas fa-trash"></i>
               </button>
             </div>
@@ -48,10 +48,10 @@
             <span><%= snack.foodName %></span>
             <div class="d-flex align-items-center gap-2">
               <span class="badge bg-secondary"><%= snack.carbsPerPortion %>g</span>
-              <button class="btn btn-sm btn-outline-secondary" aria-label="Edit <%= snack.foodName %>">
+              <button class="btn btn-sm btn-outline-secondary edit-buttons" aria-label="Edit <%= snack.foodName %>">
                 <i class="fas fa-pen"></i>
               </button>
-              <button class="btn btn-sm btn-outline-danger" aria-label="Delete <%= snack.foodName %>">
+              <button class="btn btn-sm btn-outline-danger delete-buttons" data-meal-id="<%= snack._id %>" aria-label="Delete <%= snack.foodName %>">
                 <i class="fas fa-trash"></i>
               </button>
             </div>
@@ -66,5 +66,5 @@
   <a href="/plan" class="btn btn-outline-primary">Assign meals</a>
 
 </main>
-
+<script src="/meals.js"></script>
 <%- include('partials/footer') -%>

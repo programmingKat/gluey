@@ -31,7 +31,16 @@ module.exports = {
     },
     updateMeal: (req, res) => {
     },
-    deleteMeal: () => {
+
+    deleteMeal: async(req, res) => {
+        try{
+           console.log(req.body); 
+           await Meal.deleteOne({_id: req.body.deletedMealId});
+           return res.json(200, {success : true});
+        } catch(err){
+            //do something
+            console.log(err)
+        }
     },
     getPlan: (req, res) => {
         res.render("plan.ejs")
