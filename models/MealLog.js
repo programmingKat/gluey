@@ -1,10 +1,10 @@
 const mongoose = require("mongoose")
 
 const MealLogSchema = new mongoose.Schema({
-    mealName:{
-        type: String,
-        default: "not analyzed",
-        required: false
+    meal:{
+        type: mongoose.Schema.Types.ObjectId, 
+        ref: "Meal", 
+        required : true
     }, 
     image:{
         type: String, 
@@ -21,6 +21,7 @@ const MealLogSchema = new mongoose.Schema({
     },
     childId:{
         type: mongoose.Schema.Types.ObjectId, 
+        ref: "Child",
         required: true, 
     },
 })

@@ -1,76 +1,104 @@
 <%- include('partials/header') -%>
 <%- include('partials/parentNav') -%>
-<h1>Child Registration</h1>
-    <form action="/registerChild" method="POST">
-        <div class="mb-3">
-            <label for="nickname" class="form-label">Nickname</label>
-            <input type="text" class="form-control" id="nickname" name="nickname" maxlength ="20" required>
-        </div>
-        <div>
-            <label for="birthDate">Birth date:</label>
-            <input type="date" id="birthDate" name="birthDate"
-            max="<%= new Date().toLocaleDateString('en-CA') %>" />
-        </div>
-        <div>
-            <fieldset>
-                <legend>Current Height</legend>
-                <input type="number" id="height" name="height" min="1" max="330" step="0.1">
-                <input type="radio" id="unitMeters" name="heightUnit" value="meters" checked>
-                <label for="unitMeters">meters</label>
-                <input type="radio" id="unitFeet" name="heightUnit" value="feet">
-                <label for="unitFeet">feet</label>
-            </fieldset>
-        </div>
-        <div>
-            <fieldset>
-                <legend>Current Weight</legend>
-                <input type="number" id="weight" name="weight" min="1" max="330" step="0.1">
-                <input type="radio" id="unitKg" name="weightUnit" value="kg" checked>
-                <label for="unitKg">kg</label>
-                <input type="radio" id="unitLbs" name="weightUnit" value="lbs">
-                <label for="unitLbs">lbs</label>
-            </fieldset>
+
+<main class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-10 col-lg-8">
+
+      <section class="card">
+        <div class="card-header">
+          <h1 class="h3 mb-1">Welcome!</h1>
+          <p class="mb-0">Let's get you started. Please register your child.</p>
         </div>
 
-        <div>
-            <label for="diagnosisDate">Diagnosis date:</label>
-            <input type="date" id="diagnosisDate" name="diagnosisDate"/>
-        </div>
+        <div class="card-body p-4">
+          <form action="/registerChild" method="POST">
 
-        <fieldset>
-        <legend>Insulin Therapy</legend>
-            <div>
-                <input type="radio" id="insulinSyringes" name="insulinTherapy" value="syringes" />
-                <label for="insulinSyringes">Syringes</label>
-            </div>
-
-            <div>
-                <input type="radio" id="insulinPens" name="insulinTherapy" value="pens" />
-                <label for="insulinPens">Pens</label>
-            </div>
-            <div>
-                <input type="radio" id="insulinSmartPens" name="insulinTherapy" value="smartPens" />
-                <label for="insulinSmartPens">Smart Pens</label>
-            </div>
-            <div>
-                <input type="radio" id="insulinPumps" name="insulinTherapy" value="pumps" />
-                <label for="insulinPumps">Insulin Pumps</label>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="nickname" class="form-label">Nickname</label>
+                <input type="text" class="form-control" id="nickname" name="nickname" maxlength="20" required>
+              </div>
+              <div class="col-md-6">
+                <label for="birthDate" class="form-label">Birth date</label>
+                <input type="date" class="form-control" id="birthDate" name="birthDate"
+                  max="<%= new Date().toLocaleDateString('en-CA') %>" required>
+              </div>
             </div>
 
-            <fieldset>
-                <legend>Glucose Units</legend>
-                <div>
-                    <input type="radio" id="mgdL" name="glucoseUnits" value="mgdL" />
-                    <label for="mgdL">mg/dL</label>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="height" class="form-label">Current height</label>
+                <div class="input-group">
+                  <input type="number" class="form-control" id="height" name="height" min="1" max="330" step="0.1">
+                  <input type="radio" class="btn-check" id="unitMeters" name="heightUnit" value="meters" checked>
+                  <label class="btn btn-outline-secondary" for="unitMeters">m</label>
+                  <input type="radio" class="btn-check" id="unitFeet" name="heightUnit" value="feet">
+                  <label class="btn btn-outline-secondary" for="unitFeet">ft</label>
                 </div>
-                <div>
-                    <input type="radio" id="mmolL" name="glucoseUnits" value="mmolL" />
-                    <label for="mmolL">mmol/L</label>
+              </div>
+              <div class="col-md-6">
+                <label for="weight" class="form-label">Current weight</label>
+                <div class="input-group">
+                  <input type="number" class="form-control" id="weight" name="weight" min="1" max="330" step="0.1">
+                  <input type="radio" class="btn-check" id="unitKg" name="weightUnit" value="kg" checked>
+                  <label class="btn btn-outline-secondary" for="unitKg">kg</label>
+                  <input type="radio" class="btn-check" id="unitLbs" name="weightUnit" value="lbs">
+                  <label class="btn btn-outline-secondary" for="unitLbs">lbs</label>
                 </div>
-            </fieldset>
-    </fieldset>
+              </div>
+            </div>
 
-        <button type="submit" class="btn btn-primary">Register Child</button>
-    </form>
+            <div class="mb-3">
+              <label for="diagnosisDate" class="form-label">Diagnosis date</label>
+              <input type="date" class="form-control" id="diagnosisDate" name="diagnosisDate"
+                max="<%= new Date().toLocaleDateString('en-CA') %>" required>
+            </div>
+
+
+            <fieldset class="mb-3">
+              <legend class="form-label fs-6">Insulin therapy</legend>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" id="insulinSyringes" name="insulinTherapy" value="syringes">
+                <label class="form-check-label" for="insulinSyringes">Syringes</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" id="insulinPens" name="insulinTherapy" value="pens">
+                <label class="form-check-label" for="insulinPens">Pens</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" id="insulinSmartPens" name="insulinTherapy" value="smartPens">
+                <label class="form-check-label" for="insulinSmartPens">Smart pens</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" id="insulinPumps" name="insulinTherapy" value="pumps">
+                <label class="form-check-label" for="insulinPumps">Insulin pumps</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="mb-4">
+              <legend class="form-label fs-6">Glucose units</legend>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" id="mgdL" name="glucoseUnits" value="mgdL">
+                <label class="form-check-label" for="mgdL">mg/dL</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" id="mmolL" name="glucoseUnits" value="mmolL">
+                <label class="form-check-label" for="mmolL">mmol/L</label>
+              </div>
+            </fieldset>
+
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-primary">Register child</button>
+              <a href="/children" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+
+          </form>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
 
 <%- include('partials/footer') -%>

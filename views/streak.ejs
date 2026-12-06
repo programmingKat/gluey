@@ -1,1 +1,9 @@
-<h1>child streak!</h1>
+<h1>Image uploaded!</h1>
+
+<% if(mealLogs[0].meal.foodName == null) { %>
+    <p>Sorry <%= mealLogs[0].childId.nickname %> this is not a food!</p>
+<% } else { %>  
+    <p>Good job <%= mealLogs[0].childId.nickname %>!</p>
+ 
+    <p>You just ate:<%= mealLogs[0].meal.foodName %> </p>
+<% } %>  

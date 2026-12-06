@@ -1,6 +1,6 @@
 const client = require("../config/openrouter")
 const cloudinary = require("../middleware/cloudinary");
-//const Meal = require("../models/Meal");
+const Meal = require("../models/Meal");
 const MealLog = require("../models/MealLog")
 const Child = require("../models/Child")
 
@@ -23,19 +23,21 @@ module.exports = {
             // Upload image to cloudinary
             //console.log(req.body)
             // req.query.childId
+            //future promise.All
             const result = await cloudinary.uploader.upload(req.body.imageData, { resource_type: "image" });
+            //result.secure_url
+            let openRouterResponse = await openRouter("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKU74FiU4bOXWTwEiPCU7IeVL0FbiOinLMW9X1YupC_A&s=10")
             console.log(req.query)
+            const meal = await Meal.create({...openRouterResponse, parent: req.user._id})
             const mealLog = new MealLog({
+                meal: meal._id,
                 image: result.secure_url,
                 cloudinaryId: result.public_id,
                 childId: req.query.childId
             });
-            let openRouterResponse = await openRouter('https://www.tasteofhome.com/wp-content/uploads/2018/01/Homemade-Pizza_EXPS_FT23_376_EC_120123_3.jpg')
-            mealLog.foodAnalysis = openRouterResponse
-            console.log(mealLog);
             await mealLog.save();
             console.log("Meal has been added!");
-            res.redirect("/streak");
+            res.redirect(`/streak/${req.query.childId}`);
         } catch (err) {
             console.error(err);
         }
@@ -63,7 +65,7 @@ const response = await client.responses.send({
         content: [
           {
             type: 'input_text',
-            text: "Describe what food is in this image. Respond with a JSON object detailing MealName, PortionSize, CarbsPerPortion, TotalCarbs",
+            text: "Describe what food is in this image. Respond with JSON object detailing foodType, foodName, portionSize, carbsPerPortion, totalCarbs. Ensure that foodType is either the string value of 'meal', 'snack.' or null ",
           },
           {
             type: 'input_image',
@@ -86,7 +88,7 @@ const response = await client.responses.send({
   }
 
   const message = response.output.find((item) => item.type === 'message');
-  const output = message?.content.find((part) => part.type === 'output_text')?.text;
+  const output = JSON.parse (message?.content.find((part) => part.type === 'output_text')?.text.replace(/```json|```/g, "").trim());
   console.log(output);
   return output;
 }

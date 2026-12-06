@@ -17,10 +17,15 @@ const MealSchema = new mongoose.Schema({
         type: String,
         required: false
     },
+    approved:{
+        type: Boolean, 
+        required: true,
+        default: false, 
+    }, 
     parent: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "User", 
         required: true
-    }
+    },
 })
 module.exports = mongoose.model("Meal", MealSchema)

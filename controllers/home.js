@@ -1,7 +1,7 @@
 const client = require("../config/openrouter")
 const cloudinary = require("../middleware/cloudinary");
-const Meal = require("../models/MealLog");
 const Child = require("../models/Child");
+const MealLog = require("../models/MealLog");
 
 module.exports = {
   getIndex: async (req, res) => {
@@ -26,8 +26,14 @@ module.exports = {
     res.render("providers.ejs");
   },
 
-  getStreak:(req, res)=>{
-    res.render("streak.ejs");
+  getStreak: async (req, res)=>{
+    const childId = req.params.childId
+    let mealLogs = await MealLog.find({ childId : childId }, {}).sort({createdAt: -1}).populate('meal').populate('childId')
+    console.log(mealLogs[0]);
+    console.log(mealLogs[0].meal.foodName);
+    console.log(mealLogs[0].childId.nickname)
+    //array from all the meals with that child id
+    res.render("streak.ejs", {mealLogs: mealLogs});
   }
 };
 //open router fetch
