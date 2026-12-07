@@ -2,8 +2,9 @@
 <%- include('partials/parentNav') -%>
 
 <%
-  const mealList = meals.filter(m => m.foodType === "meal");
-  const snackList = meals.filter(m => m.foodType === "snack");
+  const mealList = meals.filter(m => m.foodType === "meal" && m.approved == true);
+  const snackList = meals.filter(m => m.foodType === "snack" && m.approved == true);
+  const approvalList = meals.filter(m => m.approved == false);
 %>
 
 <main class="container py-4">
@@ -13,6 +14,50 @@
     <a href="/newMeal" class="btn btn-primary">+ New meal</a>
   </div>
 
+ 
+  <section class="mb-4">
+    <h2 class="h5">Needs to be approved</h2>
+    <% if (approvalList.length) { %>
+      <ul class="list-group">
+        <% approvalList.forEach(meal => { %>
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span><%= meal.foodName %></span>
+                <button class="btn btn-link btn-sm p-0" type="button" data-bs-toggle="collapse"
+                aria-expanded="false" >
+                Edit Info <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="collapse mt-3">
+                  <fieldset class="mb-3">
+                    <legend class="form-label fs-6 fw-bold">Type of food</legend>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" id="meal" name="foodType" value="meal" required />
+                      <label class="form-check-label" for="meal">Meal</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" id="snack" name="foodType" value="snack" />
+                      <label class="form-check-label" for="snack">Snack</label>
+                    </div>
+                  </fieldset>
+                </div>
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge bg-secondary"><%= meal.carbsPerPortion %>g</span>
+              <button class="btn btn-sm btn-outline-secondary edit-buttons" aria-label="Edit <%= meal.foodName %>">
+                <i class="fas fa-pen"></i>
+              </button>
+              <button class="btn btn-sm btn-outline-secondary approval-buttons" data-meal-id="<%= meal._id %>" >
+                a
+              </button>
+              <button class="btn btn-sm btn-outline-danger delete-buttons" data-meal-id="<%= meal._id %>" aria-label="Delete <%= meal.foodName %>">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </li>
+        <% }) %>
+      </ul>
+    <% } else { %>
+      <p class="text-muted">No meals yet.</p>
+    <% } %>
+  </section>  
 
   <section class="mb-4">
     <h2 class="h5">Existing meals</h2>
@@ -38,9 +83,8 @@
     <% } %>
   </section>
 
-
-  <section class="mb-4">
-    <h2 class="h5">Existing snacks</h2>
+    <section class="mb-4">
+    <h2 class="h5">Existing Snacks</h2>
     <% if (snackList.length) { %>
       <ul class="list-group">
         <% snackList.forEach(snack => { %>
@@ -56,12 +100,14 @@
               </button>
             </div>
           </li>
-        <!-- <% }) %> -->
+        <% }) %>
       </ul>
     <% } else { %>
-      <p class="text-muted">No snacks yet.</p>
+      <p class="text-muted">No meals yet.</p>
     <% } %>
   </section>
+
+
 
   <a href="/plan" class="btn btn-outline-primary">Assign meals</a>
 

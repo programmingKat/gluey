@@ -6,6 +6,11 @@ const MoodSchema = new mongoose.Schema({
         unique: false, 
         required: true
     },
+    childId:{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Child",
+        required: true
+    },
     createdAt: { 
         type: Date, 
         default:Date.now,

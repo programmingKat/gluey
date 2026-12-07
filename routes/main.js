@@ -24,11 +24,15 @@ router.post("/mealLog", ensureAuth, mealLogController.postMealLog)
 
 router.get("/meals", ensureAuth, mealsController.getMeals);
 router.post("/meals", ensureAuth, mealsController.createMeal);
+router.put("/meals", ensureAuth, mealsController.updateMeal);
 router.delete("/meals", ensureAuth, mealsController.deleteMeal);
 
-router.get("/moodLog/:childId", ensureAuth, moodLogController.getMoodLog );
-router.get("/newMeal", ensureAuth, mealsController.newMeal );
+router.put("/mealsApproval", ensureAuth, mealsController.approveMeal);
 
+router.get("/moodLog/:childId", ensureAuth, moodLogController.getMoodLog );
+router.post("/moodLog/:childId", ensureAuth, moodLogController.createMoodLog );
+
+router.get("/newMeal", ensureAuth, mealsController.newMeal );
 router.get("/plan", ensureAuth, mealsController.getPlan)
 
 router.get("/providers",ensureAuth, homeController.getProviders )

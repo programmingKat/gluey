@@ -9,6 +9,10 @@ module.exports = {
     analyzeMood: (req, res) => {
     },
     createMoodLog: (req, res) => {
+        const mood = req.body.mood
+        if(!mood){
+            return res.status(400).json({success: false})
+        }
     },
     updateMoodLog: (req, res) => {
     },

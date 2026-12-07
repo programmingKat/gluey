@@ -5,7 +5,10 @@ const Meal = require("../models/Meal")
 
 module.exports = {
     getMeals: async (req, res) => {
-        let meals = await Meal.find({ parent: { $in: req.user._id } })
+        let meals = await Meal.find({ 
+            parent: { $in: req.user._id } 
+        })
+        console.log(meals)
         res.render("meals.ejs", { user: req.user, meals });
     },
     newMeal: (req, res) => {
@@ -19,6 +22,7 @@ module.exports = {
         console.log(req.body)
         const meal = new Meal({
             ...req.body,
+            approved: true, 
             parent: req.user._id
         });
         meal.save((err) => {
@@ -47,4 +51,17 @@ module.exports = {
     },
     savePlan: () => {
     },
+    approveMeal: async (req, res) =>{
+        try{
+           console.log(req.body); 
+           await Meal.findOneAndUpdate({_id: req.body.approvalMealId}, 
+            {
+               $set: {approved: true}
+            });
+           return res.json(200, {success : true});
+        } catch(err){
+            //do something
+            console.log(err)
+        }
+    }
 }
