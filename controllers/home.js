@@ -2,6 +2,8 @@ const client = require("../config/openrouter")
 const cloudinary = require("../middleware/cloudinary");
 const Child = require("../models/Child");
 const MealLog = require("../models/MealLog");
+const MoodLog = require("../models/MoodLog");
+
 
 module.exports = {
   getIndex: async (req, res) => {
@@ -10,7 +12,17 @@ module.exports = {
   home: async (req, res) => {
     console.log(req.user._id)
     let children = await Child.find({ parent: { $in: req.user._id } })
+    let moods = await MoodLog.find({childId: {$in: children.map(child => child._id) }})
+    const moodMap = new Map()
+    for(const mood of moods){
+      if(!moodMap.has(mood.childId.toString())){
+        moodMap.set(mood.childId.toString(), [])
+      }
+      moodMap.get(mood.childId.toString()).push(mood)
+    }
+    console.log(moodMap)
     console.log("children", children)
+    console.log("moods", moods )
     console.log("this is a home")
     res.render("home.ejs", {user: req.user, children: children??[]});
   },
@@ -28,12 +40,18 @@ module.exports = {
 
   getStreak: async (req, res)=>{
     const childId = req.params.childId
-    let mealLogs = await MealLog.find({ childId : childId }, {}).sort({createdAt: -1}).populate('meal').populate('childId')
-    console.log(mealLogs[0]);
-    console.log(mealLogs[0].meal.foodName);
-    console.log(mealLogs[0].childId.nickname)
-    //array from all the meals with that child id
-    res.render("streak.ejs", {mealLogs: mealLogs});
+    const typeOfLog = req.query.type
+    let moodLogs = []
+    let mealLogs = []
+    console.log(typeOfLog)
+    if(typeOfLog === "mealLog"){
+      console.log("this is a meal log")
+          mealLogs = await MealLog.find({ childId : childId }, {}).sort({createdAt: -1}).populate('meal').populate('childId')
+    }
+    else if(typeOfLog === "moodLog"){
+      moodLogs = await MoodLog.find({ childId : childId }, {}).sort({createdAt: -1}).populate('childId')
+    }
+    res.render("streak.ejs",{user: req.user, childId: childId, mealLogs: mealLogs, moodLogs: moodLogs } )
   }
 };
 //open router fetch

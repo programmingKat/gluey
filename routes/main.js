@@ -29,8 +29,8 @@ router.delete("/meals", ensureAuth, mealsController.deleteMeal);
 
 router.put("/mealsApproval", ensureAuth, mealsController.approveMeal);
 
-router.get("/moodLog/:childId", ensureAuth, moodLogController.getMoodLog );
-router.post("/moodLog/:childId", ensureAuth, moodLogController.createMoodLog );
+router.get("/moodLog", ensureAuth, moodLogController.getMoodLog );
+router.post("/moodLog", ensureAuth, moodLogController.createMoodLog );
 
 router.get("/newMeal", ensureAuth, mealsController.newMeal );
 router.get("/plan", ensureAuth, mealsController.getPlan)

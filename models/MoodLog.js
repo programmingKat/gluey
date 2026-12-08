@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 
-const MoodSchema = new mongoose.Schema({
+const MoodLogSchema = new mongoose.Schema({
     moodName: { 
         type: String, 
         unique: false, 
@@ -19,4 +19,4 @@ const MoodSchema = new mongoose.Schema({
     },
 });
 
-module.exports = mongoose.model("Mood", MoodSchema)
+module.exports = mongoose.model("MoodLog", MoodLogSchema)

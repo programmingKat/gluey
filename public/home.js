@@ -1,6 +1,6 @@
-let weightChart, heightChart 
+let weightChart, heightChart, moodChart
 
-function selectChild(e){
+function selectChild(e) {
     const item = e.target.closest(".dropdown-item")
     if (!item) return;
     document.getElementById("childViewLink").href = `/child?id=${item.dataset.id}`;
@@ -8,12 +8,14 @@ function selectChild(e){
     document.querySelector(".dropdown-toggle").textContent = item.textContent.trim()
     if (heightChart) heightChart.destroy()
     if (weightChart) weightChart.destroy();
+    if(moodChart) moodChart.destroy();
     createWeightChart(selectedValue);
     createHeightChart(selectedValue);
+    createMoodChart(selectedValue)
 }
 
 document.querySelector(".dropdown-menu").addEventListener("click", selectChild)
-selectChild({target: document.querySelector(".dropdown-item")})
+selectChild({ target: document.querySelector(".dropdown-item") })
 //seperate out later
 //createLineChart
 //function createLineChart(selectedChild, chartSelector){
@@ -23,9 +25,10 @@ selectChild({target: document.querySelector(".dropdown-item")})
 function createWeightChart(selectedChild) {
     //console.log(selectedChild)
     const ctx = document.getElementById('weightChart');
-    const currentChild = childrenData.find(i=> i.nickname == selectedChild)
-    const values = currentChild.weight.map(i=>i.weight)
-    const labels = currentChild.weight.map(i=>i.date)
+    const currentChild = childrenData.find(i => i.nickname == selectedChild)
+    console.log("hi", currentChild)
+    const values = currentChild.weight.map(i => i.weight)
+    const labels = currentChild.weight.map(i => i.date)
     weightChart = new Chart(ctx, {
         type: 'line',
         data: {
@@ -47,15 +50,15 @@ function createWeightChart(selectedChild) {
             }
         }
     });
-}    
+}
 
 
 function createHeightChart(selectedChild) {
     //console.log(selectedChild)
     const ctx = document.getElementById('heightChart');
-    const currentChild = childrenData.find(i=> i.nickname == selectedChild)
-    const values = currentChild.height.map(i=>i.height)
-    const labels = currentChild.height.map(i=>i.date)
+    const currentChild = childrenData.find(i => i.nickname == selectedChild)
+    const values = currentChild.height.map(i => i.height)
+    const labels = currentChild.height.map(i => i.date)
     heightChart = new Chart(ctx, {
         type: 'line',
         data: {
@@ -77,4 +80,34 @@ function createHeightChart(selectedChild) {
             }
         }
     });
-}  
+}
+
+function createMoodChart(selectedChild) {
+    const ctx = document.getElementById('moodChart');
+    const currentChild = childrenData.find(i => i.nickname == selectedChild)
+
+    const data = {
+        labels: [
+            'Red',
+            'Blue',
+            'Yellow'
+        ],
+        datasets: [{
+            label: 'My First Dataset',
+            data: [1, 2, 1],
+            backgroundColor: [
+                'rgb(255, 99, 132)',
+                'rgb(54, 162, 235)',
+                'rgb(255, 205, 86)'
+            ],
+            hoverOffset: 4
+        }]
+    };
+
+    const config = {
+        type: 'doughnut',
+        data: data,
+    };
+     moodChart = new Chart(ctx, {...config},
+    )
+}

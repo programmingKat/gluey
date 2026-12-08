@@ -1,53 +1,58 @@
 <%- include('partials/header') -%>
-<h1>Mood Log Page</h1>
+<h1>How are you feeling?</h1>
 
-<div class="card" style="width: 18rem;">
-  <img src="..." class="card-img-top" alt="...">
-  <div class="card-body">
-    <p class="card-title">Happy</p>
-  </div>
-</div>
+<form action="/moodLog?childId=<%=childId%>" method="post">
+  
+<button type="submit" class="card" style="width: 18rem;" name="mood" value="Happy">
+  <span class="card-body d-block">
+    <span class="d-block">😃</span>
+    <span class="card-title d-block">Happy</span>
+  </span>
+</button>
 
-<div class="card" style="width: 18rem;">
-  <img src="..." class="card-img-top" alt="...">
+<button type="submit" class="card" style="width: 18rem;" name="mood" value="Sad">
   <div class="card-body">
+    <p>😢</p>
     <p class="card-title">Sad</p>
   </div>
-</div>
+</button>
 
-<div class="card" style="width: 18rem;">
-  <img src="..." class="card-img-top" alt="...">
+<button type="submit" class="card" style="width: 18rem;" name="mood" value="Tired">
   <div class="card-body">
+    <p>🥱</p>
     <p class="card-title">Tired</p>
   </div>
-</div>
+</button>
 
-<div class="card" style="width: 18rem;">
-  <img src="..." class="card-img-top" alt="...">
+<button type="submit" class="card" style="width: 18rem;" name="mood" value="Angry">
   <div class="card-body">
+    <p>😡</p>
     <p class="card-title">Angry</p>
   </div>
-</div>
+</button>
 
-<div class="card" style="width: 18rem;">
-  <img src="..." class="card-img-top" alt="...">
+<button type="submit" class="card" style="width: 18rem;" name="mood" value="hungry">
   <div class="card-body">
+    <p>🤤</p>
     <p class="card-title">Hungry</p>
   </div>
-</div>
+</button>
 
-<div class="card" style="width: 18rem;">
-  <img src="..." class="card-img-top" alt="...">
+<button type="submit" class="card" style="width: 18rem;" name="mood" value="Annoyed">
   <div class="card-body">
+    <p>🙄</p>
     <p class="card-title">Annoyed</p>
   </div>
-</div>
+</button>
 
-<div class="card" style="width: 18rem;">
-  <img src="..." class="card-img-top" alt="...">
+<button type="submit" class="card" style="width: 18rem;" name="mood" value="Sick">
   <div class="card-body">
+    <p>🤒</p>
     <p class="card-title">Sick</p>
   </div>
-</div>
+</button>
+</form>
+
+
 
 <%- include('partials/footer') -%>

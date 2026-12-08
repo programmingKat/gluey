@@ -20,14 +20,9 @@ module.exports = {
 
     postMealLog: async (req, res) => {
         try {
-            // Upload image to cloudinary
-            //console.log(req.body)
-            // req.query.childId
-            //future promise.All
             const result = await cloudinary.uploader.upload(req.body.imageData, { resource_type: "image" });
             //result.secure_url
             let openRouterResponse = await openRouter(result.secure_url)
-            console.log(req.query)
             const meal = await Meal.create({...openRouterResponse, parent: req.user._id})
             const mealLog = new MealLog({
                 meal: meal._id,
@@ -37,7 +32,7 @@ module.exports = {
             });
             await mealLog.save();
             console.log("Meal has been added!");
-            res.redirect(`/streak/${req.query.childId}`);
+            res.redirect(`/streak/${req.query.childId}?type=mealLog`);
         } catch (err) {
             console.error(err);
         }
