@@ -16,15 +16,23 @@ module.exports = {
     const moodMap = new Map()
     for(const mood of moods){
       if(!moodMap.has(mood.childId.toString())){
-        moodMap.set(mood.childId.toString(), [])
+        moodMap.set(mood.childId.toString(), { })
       }
-      moodMap.get(mood.childId.toString()).push(mood)
+      moodMap.get(mood.childId.toString())[mood.moodName] = (moodMap.get(mood.childId.toString())[mood.moodName]|| 0)+1
     }
+    for(const key of moodMap.keys()){
+      console.log(key)
+    }
+    //object of each child // object of each mood
     console.log(moodMap)
     console.log("children", children)
     console.log("moods", moods )
     console.log("this is a home")
-    res.render("home.ejs", {user: req.user, children: children??[]});
+    res.render("home.ejs", {
+      user: req.user, 
+      children: children??[],
+      moodCounts: Object.fromEntries(moodMap)
+    });
   },
   child: (req, res) => {
     res.render("childHome.ejs", {user: req.user, childId: req.query.id});

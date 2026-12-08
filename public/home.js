@@ -85,16 +85,16 @@ function createHeightChart(selectedChild) {
 function createMoodChart(selectedChild) {
     const ctx = document.getElementById('moodChart');
     const currentChild = childrenData.find(i => i.nickname == selectedChild)
+    const counts = moodCounts[currentChild._id] ?? {}
+
+    const labels = Object.keys(counts)    
+    const values = Object.values(counts)  
 
     const data = {
-        labels: [
-            'Red',
-            'Blue',
-            'Yellow'
-        ],
+        labels: labels,
         datasets: [{
-            label: 'My First Dataset',
-            data: [1, 2, 1],
+            label: 'Child Moods',
+            data: values,
             backgroundColor: [
                 'rgb(255, 99, 132)',
                 'rgb(54, 162, 235)',
