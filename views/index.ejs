@@ -1,19 +1,159 @@
-<%- include('partials/header') -%>
+<%- include('partials/header', { styles: ['/css/landing.css'] }) -%>
 
-<main class="landing container-fluid min-vh-100 d-flex align-items-center">
-  <div class="row w-100 justify-content-end">
-    <!-- col-lg-5 = ~40% on large screens, full width on phones -->
-    <div class="col-12 col-md-6 col-lg-5">
-      <div class="card p-4 p-md-5">
-        <h1 class="mb-2">Gluey</h1>
-        <p class="mb-4">Food & mood tracking for kids with T1D.</p>
-        <div class="d-grid gap-3">
-          <a href="/login" class="btn btn-primary btn-lg">Log in</a>
-          <a href="/signup" class="btn btn-outline-primary btn-lg">Sign up</a>
+<div id="loader" class="loader" role="status" hidden>
+  <div class="loader-word" aria-hidden="true"><span>g</span><span>l</span><span>u</span><span>e</span><span>y</span></div>
+  <p class="mb-0">Getting Gluey ready...</p>
+  <button type="button" id="loaderSkip" class="btn btn-outline-light">Skip</button>
+</div>
+<script src="/loader.js"></script>
+
+<nav id="page-top" class="navbar navbar-expand-lg navbar-dark bg-cobalt">
+  <div class="container">
+    <a class="navbar-brand" href="/">gluey</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#landingNav" aria-controls="landingNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="landingNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-4">
+        <li class="nav-item"><a class="nav-link" href="#how">How it works</a></li>
+        <li class="nav-item"><a class="nav-link" href="#kids">For Kids</a></li>
+        <li class="nav-item"><a class="nav-link" href="#grownups">For Adults</a></li>
+        <li class="nav-item d-flex gap-2 py-2 py-lg-0">
+          <a class="btn btn-outline-bone" href="/login">Log in</a>
+          <a class="btn btn-bone" href="/signup">Sign up</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section class="hero">
+    <h1 class="hero-title container">
+      <span class="hero-pair"><span>GOOD</span><span>FOOD.</span></span>
+      <span class="hero-pair"><span>GOOD</span><span>MOOD.</span></span>
+    </h1>
+  </section>
+
+  <section class="section bg-sky section-tall">
+    <div class="container text-end">
+      <h2 class="section-title text-uppercase">Why Gluey</h2>
+      <p class="section-lead text-lowercase ms-auto">Most diabetes apps on the market <strong>forget</strong> about toddlers and young kids.</p>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="container">
+      <h2 class="section-title text-center">what kids deserve</h2>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="deserve-card h-100">
+            <h3><svg width="30" height="30"><use href="#star"/></svg> autonomy</h3>
+            <p>kids start learning about their health and logging changes on their own</p>
+            <div class="deserve-extra">
+              <div class="fw-bold">built for ages 3-9</div>
+              <div>pictures and faces instead of long words.</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="deserve-card h-100">
+            <h3><svg width="30" height="30"><use href="#star"/></svg> agency</h3>
+            <p>healthy habits learned young give kids a sense of control over their own health</p>
+            <div class="deserve-extra">
+              <div class="fw-bold">a small daily habit</div>
+              <div>one quick snap after each meal.</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
+
+  <section id="how" class="section bg-sky">
+    <div class="container">
+      <h2 class="section-title text-uppercase">How it works</h2>
+      <ol class="flow">
+        <li class="flow-step" data-step="1">
+          <svg class="flow-icon" viewBox="0 0 56 56"><circle cx="24" cy="18" r="9"/><path d="M8 48c0-10 7-16 16-16s16 6 16 16M46 14v14M39 21h14"/></svg>
+          <h3>PARENT SIGNS UP</h3>
+        </li>
+        <li class="flow-step" data-step="2">
+          <svg class="flow-icon" viewBox="0 0 56 56"><circle cx="20" cy="16" r="8"/><circle cx="40" cy="26" r="6"/><path d="M5 46c0-9 7-15 15-15s15 6 15 15M32 48c0-7 4-11 8-11s9 4 9 11"/></svg>
+          <h3>ADD CHILD</h3>
+        </li>
+        <li class="flow-step" data-step="3">
+          <svg class="flow-icon" viewBox="0 0 56 56"><path d="M8 20h36l-8-8M48 36H12l8 8"/></svg>
+          <h3>SWITCH CHILD AND ADULT VIEWS</h3>
+        </li>
+        <li class="flow-step" data-step="4">
+          <svg class="flow-icon" viewBox="0 0 56 56"><rect x="6" y="8" width="44" height="40"/><path d="M16 38V28M28 38V20M40 38V30"/></svg>
+          <h3>VIEW PARENT DASHBOARD</h3>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="kids" class="section bg-white">
+    <div class="container">
+      <h2 class="section-title text-center">for kids</h2>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="kid-card h-100">
+            <h3><svg width="44" height="44"><use href="#star"/></svg> <span class="kid-title">FOOD</span></h3>
+            <p>Tap the foods you ate. Pictures help, so no long typing.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="kid-card h-100">
+            <h3><svg width="44" height="44"><use href="#star"/></svg> <span class="kid-title">MOOD</span></h3>
+            <p>Choose the face that matches how you feel right now.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="grownups" class="section bg-sky section-tall">
+    <div class="container">
+      <h2 class="section-title text-uppercase text-end">For Grown Ups</h2>
+      <ul class="row g-4 list-unstyled mb-0">
+        <li class="col-md-6 dot-item">
+          <strong>See meals and moods together</strong>
+          <div>Spot how lunch and feelings line up across the week.</div>
+        </li>
+        <li class="col-md-6 dot-item">
+          <strong>Bring notes to care-team visits</strong>
+          <div>A simple summary to talk through with your child's doctor.</div>
+        </li>
+      </ul>
+    </div>
+  </section>
 </main>
+
+<footer class="landing-footer">
+  <a href="#page-top" class="to-top" aria-label="Back to top" title="Back to top">
+    <svg class="to-top-arrow" viewBox="0 0 40 40"><path d="M20 32V10M10 19l10-10 10 10"/></svg>
+    <svg class="to-top-star"><use href="#star"/></svg>
+  </a>
+  <div class="container d-flex flex-wrap justify-content-between align-items-start gap-4 py-5">
+    <div>
+      <div class="footer-word">gluey</div>
+      <p>&copy; 2026 Gluey</p>
+      <p class="mb-0">Gluey does not give medical advice.<br>Always follow your care team's plan.</p>
+    </div>
+    <nav aria-label="Footer" class="footer-nav">
+      <a href="#how">How it works</a>
+      <div><a href="#kids">For Kids</a><a href="#grownups">For Adults</a></div>
+      <div><a href="/login">Log in</a><a href="/signup">Sign up</a></div>
+    </nav>
+  </div>
+</footer>
+
+<svg hidden>
+  <symbol id="star" viewBox="0 0 30 30">
+    <path d="M15 2.5l3.8 7.8 8.6 1.2-6.2 6 1.5 8.5L15 22l-7.7 4 1.5-8.5-6.2-6 8.6-1.2z" fill="#FFC83D" stroke="#10254A" stroke-width="2.5" stroke-linejoin="round"/>
+  </symbol>
+</svg>
 
 <%- include('partials/footer') -%>
