@@ -1,0 +1,39 @@
+<%- include('partials/header') -%>
+<%- include('partials/parentNav') -%>
+
+<main class="container my-4">
+  <h2>Profile</h2>
+
+  <section class="card my-3">
+    <div class="card-body">
+      <p><strong>First name:</strong> <%= user.firstName %></p>
+      <p><strong>Last name:</strong> <%= user.lastName %></p>
+      <p><strong>Email:</strong> <%= user.email %></p>
+      <p><strong>Role:</strong> <%= user.role %></p>
+    </div>
+  </section>
+
+  <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#changePassword" aria-expanded="false" aria-controls="changePassword">
+    Change password
+  </button>
+
+  <div class="collapse mt-3" id="changePassword">
+    <form class="card card-body">
+      <div class="mb-3">
+        <label for="currentPassword" class="form-label">Current password</label>
+        <input type="password" class="form-control" id="currentPassword" name="currentPassword">
+      </div>
+      <div class="mb-3">
+        <label for="newPassword" class="form-label">New password</label>
+        <input type="password" class="form-control" id="newPassword" name="newPassword">
+      </div>
+      <div class="mb-3">
+        <label for="confirmPassword" class="form-label">Confirm new password</label>
+        <input type="password" class="form-control" id="confirmPassword" name="confirmPassword">
+      </div>
+      <button type="button" class="btn btn-secondary" disabled>Save (coming soon)</button>
+    </form>
+  </div>
+</main>
+
+<%- include('partials/footer') -%>
