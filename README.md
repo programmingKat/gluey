@@ -170,6 +170,10 @@ The project started from my earlier app, [Binary Upload Boom](https://github.com
 - Barcode scanning with [Open Food Facts](https://world.openfoodfacts.org/data) as a fallback for packaged foods
 - Mobile-first layout for kids on tablets
 
+
+<img width="944" height="412" alt="image" src="https://github.com/user-attachments/assets/0304be32-0874-4475-b988-0f31bc44ed87" />
+<img width="941" height="344" alt="image" src="https://github.com/user-attachments/assets/7882cf3d-ecf8-42e2-9baf-e096fc08fd45" />
+
 ## License
 
 MIT
