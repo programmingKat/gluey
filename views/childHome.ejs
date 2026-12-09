@@ -1,20 +1,35 @@
 <%- include('partials/header') -%>
-<h1>Child Home</h1>
 
-<div class="card" style="width: 18rem;">
-  <img src="https://plus.unsplash.com/premium_vector-1713364393085-0fdda13ec7cd?q=80&w=1027&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" class="card-img-top" alt="...">
-  <div class="card-body">
-    <a class="btn btn-primary" href="/mealLog?childId=<%=childId%>" id="meals-button">Food!</a>
+<main class="container py-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="display-5 mb-0">Hi! <i class="fas fa-hand-paper"></i></h1>
+    <a href="/pin" class="btn btn-outline-secondary rounded-circle" aria-label="Switch to parent view">
+      <i class="fas fa-user-friends"></i>
+    </a>
+  </div>
+
+ 
+<div class="row g-4">
+  <div class="col-6">
+    <a href="/mealLog?childId=<%= childId %>" id="meals-button"
+      class="card h-100 text-center text-decoration-none text-reset">
+      <div class="card-body py-5">
+        <div class="display-1" aria-hidden="true">🧃🍴</div>
+        <p class="h3 mt-3 mb-0">Food</p>
+      </div>
+    </a>
+  </div>
+  <div class="col-6">
+    <a href="/moodLog?childId=<%= childId %>" id="moods-button"
+      class="card h-100 text-center text-decoration-none text-reset">
+      <div class="card-body py-5">
+        <div class="display-1" aria-hidden="true">🙂☹️</div>
+        <p class="h3 mt-3 mb-0">Mood</p>
+      </div>
+    </a>
   </div>
 </div>
+</main>
 
-<div class="card" style="width: 18rem;">
-  <img src="https://plus.unsplash.com/premium_photo-1739123854182-339bb87b89fa?q=80&w=1112&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" class="card-img-top" alt="...">
-  <div class="card-body">
-    <a class="btn btn-primary" href="/moodLog?childId=<%=childId%>" id="moods-button">Food!</a>
-  </div>
-</div>
-
-  
-                         
 <%- include('partials/footer') -%>

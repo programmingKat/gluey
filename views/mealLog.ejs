@@ -1,17 +1,65 @@
 <%- include('partials/header') -%>
-    <div class="camera">
-    <video id="video">Video stream not available.</video>
-    <button id="permissions-button">Grant Camera Access</button>
-    <button id="start-button">Capture photo</button>
-    <form action="/mealLog?childId=<%=childId%>" method="POST">
-        <input id="imageData" type="hidden" name ="imageData">
-        <button id="upload-button">Upload photo</button>
-    </form>
-    
+
+<main class="container py-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h2 mb-0">Snap your food</h1>
+    <a href="/pin" class="btn btn-outline-secondary rounded-circle" aria-label="Switch to parent view">
+      <i class="fas fa-user-friends"></i>
+    </a>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+
+      <div class="ratio ratio-4x3 border border-2 rounded bg-light overflow-hidden mb-4">
+        <div id="placeholder" class="d-flex flex-column justify-content-center align-items-center text-muted">
+          <i class="fas fa-camera fa-3x mb-2" aria-hidden="true"></i>
+          <span>Tap the camera to start</span>
+        </div>
+        <video id="video" class="d-none" playsinline muted>Video stream not available.</video>
+        <canvas id="canvas" class="d-none"></canvas>
+      </div>
+
+
+      <div class="d-flex justify-content-center gap-4">
+        <div class="text-center">
+          <button id="permissions-button" type="button"
+            class="btn btn-outline-secondary btn-lg rounded-circle p-3" aria-label="Turn on camera">
+            <i class="fas fa-camera fa-fw"></i>
+          </button>
+          <div class="small mt-1">Camera</div>
+        </div>
+
+        <div class="text-center">
+          <button id="start-button" type="button"
+            class="btn btn-outline-secondary btn-lg rounded-circle p-3" aria-label="Take photo" disabled>
+            <i class="fas fa-bolt fa-fw"></i>
+          </button>
+          <div id="start-label" class="small mt-1">Snap</div>
+        </div>
+
+        <form action="/mealLog?childId=<%= childId %>" method="POST" class="text-center">
+          <input id="imageData" type="hidden" name="imageData">
+          <button id="upload-button" type="submit"
+            class="btn btn-primary btn-lg rounded-circle p-3" aria-label="Upload photo" disabled>
+            <i class="fas fa-arrow-up fa-fw"></i>
+          </button>
+          <div class="small mt-1">Upload</div>
+        </form>
+
+
     </div>
+  </div>
 
-    <canvas id="canvas"></canvas>
+  <div class="d-flex justify-content-end mt-4">
+    <a href="/child?id=<%= childId %>" class="btn btn-outline-secondary btn-lg rounded-circle"
+      aria-label="Back to home">
+      <i class="fas fa-home"></i>
+    </a>
+  </div>
 
+</main>
 
-    <script src="/child.js"></script>    
+<script src="/child.js"></script>
 <%- include('partials/footer') -%>

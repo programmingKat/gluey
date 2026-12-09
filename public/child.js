@@ -1,12 +1,14 @@
-const width = 320; // We will scale the photo width to this
-let height = 0; // This will be computed based on the input stream
-
-let streaming = false;
-
 const video = document.getElementById("video");
 const canvas = document.getElementById("canvas");
-const startButton = document.getElementById("start-button");
+const placeholder = document.getElementById("placeholder");
 const allowButton = document.getElementById("permissions-button");
+const startButton = document.getElementById("start-button");
+const startLabel = document.getElementById("start-label");
+const uploadButton = document.getElementById("upload-button");
+const imageData = document.getElementById("imageData");
+
+let captured = false;
+
 
 allowButton.addEventListener("click", () => {
   navigator.mediaDevices
@@ -14,52 +16,45 @@ allowButton.addEventListener("click", () => {
     .then((stream) => {
       video.srcObject = stream;
       video.play();
+      placeholder.classList.add("d-none");
+      video.classList.remove("d-none");
+      startButton.disabled = false;
     })
     .catch((err) => {
       console.error(`An error occurred: ${err}`);
     });
 });
 
-video.addEventListener("canplay", (ev) => {
-  if (!streaming) {
-    height = video.videoHeight / (video.videoWidth / width);
 
-    video.setAttribute("width", width);
-    video.setAttribute("height", height);
-    canvas.setAttribute("width", width);
-    canvas.setAttribute("height", height);
-    streaming = true;
+startButton.addEventListener("click", () => {
+  if (!captured) {
+    takePicture();
+  } else {
+    retake();
   }
 });
-
-startButton.addEventListener("click", (ev) => {
-  takePicture();
-  ev.preventDefault();
-});
-
-function clearPhoto() {
-  const context = canvas.getContext("2d");
-  context.fillStyle = "#aaaaaa";
-  context.fillRect(0, 0, canvas.width, canvas.height);
-
-  const data = canvas.toDataURL("image/png");
-  photo.setAttribute("src", data);
-}
-
-//clearPhoto();
 
 function takePicture() {
-  const context = canvas.getContext("2d");
-  if (width && height) {
-    canvas.width = width;
-    canvas.height = height;
-    context.drawImage(video, 0, 0, width, height);
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+  canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
 
-    const data = canvas.toDataURL("image/png");
-    //photo.setAttribute("src", data);
-    document.querySelector("#imageData").value = data; 
-    
-  } else {
-    clearPhoto();
-  }
+  imageData.value = canvas.toDataURL("image/png");
+
+  video.classList.add("d-none");
+  canvas.classList.remove("d-none");
+  uploadButton.disabled = false;
+  startLabel.textContent = "Retake";
+  startButton.setAttribute("aria-label", "Retake photo");
+  captured = true;
+}
+
+function retake() {
+  canvas.classList.add("d-none");
+  video.classList.remove("d-none");
+  imageData.value = "";
+  uploadButton.disabled = true;
+  startLabel.textContent = "Snap";
+  startButton.setAttribute("aria-label", "Take photo");
+  captured = false;
 }
