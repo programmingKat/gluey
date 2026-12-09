@@ -1,4 +1,4 @@
-let weightChart, heightChart, moodChart
+let weightChart, heightChart, moodChart, carbChart
 
 function selectChild(e) {
     const item = e.target.closest(".dropdown-item")
@@ -8,10 +8,12 @@ function selectChild(e) {
     document.querySelector(".dropdown-toggle").textContent = item.textContent.trim()
     if (heightChart) heightChart.destroy()
     if (weightChart) weightChart.destroy();
-    if(moodChart) moodChart.destroy();
+    if (moodChart) moodChart.destroy();
+    if (carbChart) carbChart.destroy();
     createWeightChart(selectedValue);
     createHeightChart(selectedValue);
-    createMoodChart(selectedValue)
+    createMoodChart(selectedValue);
+    createCarbChart(selectedValue);
 }
 
 document.querySelector(".dropdown-menu").addEventListener("click", selectChild)
@@ -87,8 +89,8 @@ function createMoodChart(selectedChild) {
     const currentChild = childrenData.find(i => i.nickname == selectedChild)
     const counts = moodCounts[currentChild._id] ?? {}
 
-    const labels = Object.keys(counts)    
-    const values = Object.values(counts)  
+    const labels = Object.keys(counts)
+    const values = Object.values(counts)
 
     const data = {
         labels: labels,
@@ -108,6 +110,48 @@ function createMoodChart(selectedChild) {
         type: 'doughnut',
         data: data,
     };
-     moodChart = new Chart(ctx, {...config},
+    moodChart = new Chart(ctx, { ...config },
+    )
+}
+
+function createCarbChart(selectedChild) {
+    const ctx = document.getElementById('carbChart');
+    const currentChild = childrenData.find(i => i.nickname == selectedChild)
+    //const counts = moodCounts[currentChild._id] ?? {}
+    //const values = Object.values(counts)
+
+    const labels = [1,2,3]
+    const data = {
+        labels: labels,
+        datasets: [
+            {
+                label: 'Meals',
+                data: [45,60,30],
+                backgroundColor: 'rgb(75, 192, 192)',
+            },
+            {
+                label: 'Snacks',
+                data: [15, 20, 10],
+                backgroundColor:'rgb(165, 75, 192)',
+            },
+        ]
+    };
+
+    const config = {
+        type: 'bar',
+        data: data,
+        options: {
+            responsive: true,
+            scales: {
+                x: {
+                    stacked: true,
+                },
+                y: {
+                    stacked: true
+                }
+            }
+        }
+    };
+    carbChart = new Chart(ctx, { ...config },
     )
 }
