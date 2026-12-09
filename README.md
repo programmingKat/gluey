@@ -77,8 +77,6 @@ AI carb estimates can be wrong, which is why parent approval is part of the flow
 - **Hosting:** Render
 - **Architecture:** MVC (models, views, controllers, routes)
 
-The project started from my earlier app, [Binary Upload Boom](https://github.com/programmingKat), which already had auth and an MVC structure. It shares that foundation, but its features are different.
-
 ### Data models
 
 | Model | Key fields |
