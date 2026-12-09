@@ -89,6 +89,9 @@ function createMoodChart(selectedChild) {
     const currentChild = childrenData.find(i => i.nickname == selectedChild)
     const counts = moodCounts[currentChild._id] ?? {}
 
+    const hasData = Object.keys(counts).length > 0
+    toggleEmpty('mood', hasData)
+    if (!hasData) return
     const labels = Object.keys(counts)
     const values = Object.values(counts)
 
@@ -119,20 +122,24 @@ function createCarbChart(selectedChild) {
     const currentChild = childrenData.find(i => i.nickname == selectedChild)
     //const counts = moodCounts[currentChild._id] ?? {}
     //const values = Object.values(counts)
-
-    const labels = [1,2,3]
+    const mealCarbs = []
+    const snackCarbs = []
+    const hasData = [...mealCarbs, ...snackCarbs].some(n => n > 0)
+    toggleEmpty('carb', hasData)
+    if (!hasData) return
+    const labels = []
     const data = {
         labels: labels,
         datasets: [
             {
                 label: 'Meals',
-                data: [45,60,30],
+                data: mealCarbs,
                 backgroundColor: 'rgb(75, 192, 192)',
             },
             {
                 label: 'Snacks',
-                data: [15, 20, 10],
-                backgroundColor:'rgb(165, 75, 192)',
+                data: snackCarbs,
+                backgroundColor: 'rgb(165, 75, 192)',
             },
         ]
     };
@@ -154,4 +161,9 @@ function createCarbChart(selectedChild) {
     };
     carbChart = new Chart(ctx, { ...config },
     )
+}
+// 
+function toggleEmpty(name, hasData) {
+    document.getElementById(`${name}Empty`).classList.toggle('d-none', hasData)
+    document.getElementById(`${name}Chart`).classList.toggle('d-none', !hasData)
 }
