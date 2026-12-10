@@ -9,28 +9,22 @@ const UserSchema = new mongoose.Schema({
   email: { type: String, unique: true },
   role: {type: String, unique: false},
   password: String,
+  pin: { type: String, required: true },
   
 });
 
 // Password hash middleware.
 
-UserSchema.pre("save", function save(next) {
-  const user = this;
-  if (!user.isModified("password")) {
-    return next();
+// Password + PIN hash middleware.
+
+UserSchema.pre("save", async function () {      
+  if (this.isModified("password")) {            
+    this.password = await bcrypt.hash(this.password, 10);  
   }
-  bcrypt.genSalt(10, (err, salt) => {
-    if (err) {
-      return next(err);
-    }
-    bcrypt.hash(user.password, salt, (err, hash) => {
-      if (err) {
-        return next(err);
-      }
-      user.password = hash;
-      next();
-    });
-  });
+
+  if (this.isModified("pin")) {                 
+    this.pin = await bcrypt.hash(this.pin, 10); 
+  }
 });
 
 // Helper method for validating user's password.

@@ -1,5 +1,6 @@
 const passport = require("passport");
 const validator = require("validator");
+const bcrypt = require("bcrypt")
 const User = require("../models/User");
 const Child = require("../models/Child")
 exports.getLogin = (req, res) => {
@@ -19,7 +20,6 @@ exports.postLogin = (req, res, next) => {
     validationErrors.push({ msg: "Please enter a valid email address." });
   if (validator.isEmpty(req.body.password))
     validationErrors.push({ msg: "Password cannot be blank." });
-
   if (validationErrors.length) {
     req.flash("errors", validationErrors);
     return res.redirect("/login");
@@ -78,6 +78,9 @@ exports.postSignup = (req, res, next) => {
   if (req.body.password !== req.body.confirmPassword)
     validationErrors.push({ msg: "Passwords do not match" });
 
+  if (!/^\d{4}$/.test(req.body.pin))
+    validationErrors.push({ msg: "PIN must be exactly 4 digits." });
+
   if (validationErrors.length) {
     req.flash("errors", validationErrors);
     return res.redirect("../signup");
@@ -91,6 +94,7 @@ exports.postSignup = (req, res, next) => {
     lastName: req.body.lastName,
     email: req.body.email,
     password: req.body.password,
+    pin: req.body.pin,
     role: req.body.role
   });
 
@@ -121,6 +125,22 @@ exports.postSignup = (req, res, next) => {
   );
 };
 
+exports.getPin = (req, res) => {
+  res.render("pin", { error: null });
+};
+exports.postPin = async (req, res, next) => {
+  try {
+    if (await bcrypt.compare(req.body.pin, req.user.pin)) {
+      return res.redirect("/home")
+    } else {
+      res.render("pin", { error: "Wrong Pin" });
+    }
+  } catch (error) {
+    next(error)
+  }
+
+
+};
 exports.postRegisterChild = (req, res, next) => {
 
   const child = new Child({

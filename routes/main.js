@@ -35,6 +35,9 @@ router.post("/moodLog", ensureAuth, moodLogController.createMoodLog );
 router.get("/newMeal", ensureAuth, mealsController.newMeal );
 router.get("/plan", ensureAuth, mealsController.getPlan)
 
+router.get("/pin", ensureAuth, authController.getPin);
+router.post("/pin", ensureAuth, authController.postPin);
+
 router.get("/profile", ensureAuth, homeController.getProfile);
 
 router.get("/providers",ensureAuth, homeController.getProviders )
@@ -44,7 +47,6 @@ router.put("/childEdit/:childId", childrenController.updateChild)
 
 router.get("/login", authController.getLogin);
 router.post("/login", authController.postLogin);
-
 router.get("/logout", authController.logout);
 
 router.get("/signup", authController.getSignup);

@@ -1,2 +1,23 @@
-<h1>Parent pin page</h1>
-<input type="text">
+<%- include('partials/header') -%>
+<main class="container">
+  <div class="row justify-content-center">
+    <section class="col-6 mt-5">
+      <h1>Parent PIN</h1>
+
+      <% if (error) { %>
+        <div class="alert alert-danger"><%= error %></div>
+      <% } %>
+
+      <form action="/pin" method="POST">
+        <div class="mb-3">
+          <label for="pin" class="form-label">Enter your 4-digit PIN</label>
+          <input type="password" class="form-control" id="pin" name="pin"
+                 inputmode="numeric" pattern="\d{4}" maxlength="4"
+                 required>
+        </div>
+        <button type="submit" class="btn btn-primary">Unlock</button>
+      </form>
+    </section>
+  </div>
+</main>
+<%- include('partials/footer') -%>
