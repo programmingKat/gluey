@@ -120,14 +120,16 @@ function createMoodChart(selectedChild) {
 function createCarbChart(selectedChild) {
     const ctx = document.getElementById('carbChart');
     const currentChild = childrenData.find(i => i.nickname == selectedChild)
+    const currentCarbs = carbsByChild[currentChild._id]
+
     //const counts = moodCounts[currentChild._id] ?? {}
     //const values = Object.values(counts)
-    const mealCarbs = []
-    const snackCarbs = []
+    const mealCarbs = currentCarbs.mealCarbs
+    const snackCarbs = currentCarbs.snackCarbs
     const hasData = [...mealCarbs, ...snackCarbs].some(n => n > 0)
     toggleEmpty('carb', hasData)
     if (!hasData) return
-    const labels = []
+    const labels = currentCarbs.labels
     const data = {
         labels: labels,
         datasets: [

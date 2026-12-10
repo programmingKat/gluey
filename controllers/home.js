@@ -27,6 +27,15 @@ module.exports = {
       { $sort: { "_id.date": 1 } },
     ])
     console.log(carbsByDay)
+    const carbsByChild = {}
+    for (const row of carbsByDay) {
+      const id = row._id.childId.toString()
+      carbsByChild[id] ??= { labels: [], mealCarbs: [], snackCarbs: [] }
+      carbsByChild[id].labels.push(row._id.date)
+      carbsByChild[id].mealCarbs.push(row.mealCarbs)
+      carbsByChild[id].snackCarbs.push(row.snackCarbs)
+    }
+    console.log(carbsByChild)
     let moods = await MoodLog.find({ childId: { $in: children.map(child => child._id) } })
     const moodMap = new Map()
     for (const mood of moods) {
@@ -39,7 +48,8 @@ module.exports = {
     res.render("home.ejs", {
       user: req.user,
       children: children ?? [],
-      moodCounts: Object.fromEntries(moodMap)
+      moodCounts: Object.fromEntries(moodMap),
+      carbsByChild: carbsByChild
     });
   },
   child: (req, res) => {
