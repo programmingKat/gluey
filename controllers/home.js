@@ -60,6 +60,7 @@ module.exports = {
 
   getStreak: async (req, res) => {
     const childId = req.params.childId
+    console.log(childId)
     const typeOfLog = req.query.type
     let moodLogs = []
     let mealLogs = []
@@ -71,6 +72,7 @@ module.exports = {
     else if (typeOfLog === "moodLog") {
       moodLogs = await MoodLog.find({ childId: childId }, {}).sort({ createdAt: -1 }).populate('childId')
     }
+    console.log(mealLogs)
     res.render("streak.ejs", { user: req.user, childId: childId, mealLogs: mealLogs, moodLogs: moodLogs })
   }
 };

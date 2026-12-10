@@ -20,8 +20,6 @@ module.exports = {
 
     postMealLog: async (req, res) => {
         try {
-            console.log(req.query.childId)
-            return res.redirect(`/streak/${req.query.childId}?type=mealLog`);
             const result = await cloudinary.uploader.upload(req.body.imageData, { resource_type: "image" });
             //result.secure_url
             let openRouterResponse = await openRouter(result.secure_url)
