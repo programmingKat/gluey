@@ -87,6 +87,92 @@ AI carb estimates can be wrong, which is why parent approval is part of the flow
 | `MealLog` | meal, image, cloudinaryId, childId, createdAt |
 | `MoodLog` | moodName, childId, createdAt |
 
+```mermaid
+---
+config:
+  theme: default
+  fontFamily: '''Source Code Pro Variable'', monospace'
+  themeVariables:
+    fontFamily: '''Source Code Pro Variable'', monospace'
+  layout: elk
+---
+erDiagram
+    USERS ||--o{ CHILDREN : "parent of"
+    USERS ||--o{ MEALS : creates
+    MEALS ||--o{ MEAL_LOGS : "logged as"
+    CHILDREN ||--o{ MEAL_LOGS : logs
+    CHILDREN ||--o{ MOOD_LOGS : logs
+    CHILDREN ||--o{ HEIGHTS : embeds
+    CHILDREN ||--o{ WEIGHTS : embeds
+    USERS ||--o{ FAMILY_ROLES : holds
+    FAMILY ||--o{ FAMILY_ROLES : has
+
+    USERS {
+        ObjectId _id PK
+        string firstName
+        string lastName
+        string email UK
+        string role
+        string password "hashed"
+        string pin "hashed"
+    }
+    CHILDREN {
+        ObjectId _id PK
+        string nickname
+        date birthDate
+        Height[] height
+        Weight[] weight
+        date diagnosisDate
+        string insulinTherapy
+        string glucoseUnits
+        ObjectId parent FK
+    }
+    HEIGHTS {
+        number height
+        string heightUnit "meters | feet"
+        date date
+    }
+    WEIGHTS {
+        number weight
+        string weightUnit "kg | lbs"
+        date date
+    }
+    MEALS {
+        ObjectId _id PK
+        string foodType
+        string foodName
+        string carbsPerPortion
+        string portionSize
+        boolean approved
+        ObjectId parent FK
+    }
+    MEAL_LOGS {
+        ObjectId _id PK
+        ObjectId meal FK
+        string image
+        string cloudinaryId
+        date createdAt
+        ObjectId childId FK
+    }
+    MOOD_LOGS {
+        ObjectId _id PK
+        string moodName
+        ObjectId childId FK
+        date createdAt
+    }
+    FAMILY {
+        ObjectId _id PK
+        string familyName
+        string createdBy
+        date createdAt
+    }
+    FAMILY_ROLES {
+        ObjectId _id PK
+        string familyId FK
+        string userId FK
+        date role
+    }
+```
 ---
 
 ## How to Use
