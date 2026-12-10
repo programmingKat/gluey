@@ -6,6 +6,8 @@ const startButton = document.getElementById("start-button");
 const startLabel = document.getElementById("start-label");
 const uploadButton = document.getElementById("upload-button");
 const imageData = document.getElementById("imageData");
+const mealForm = document.getElementById("meal-form");
+const mealLoader = document.getElementById("meal-loader")
 
 let captured = false;
 
@@ -58,3 +60,12 @@ function retake() {
   startButton.setAttribute("aria-label", "Take photo");
   captured = false;
 }
+
+mealForm.addEventListener("submit", (e) => {                // NEW: e parameter
+  if (!document.getElementById("imageData").value) {        // NEW: empty-photo guard
+    e.preventDefault()
+    return
+  }
+  mealLoader.hidden = false                                 // CHANGED: replaces d-none + removeAttribute
+  uploadButton.disabled = true                              // NEW: stop double submit
+})

@@ -1,22 +1,55 @@
-<h1>Image uploaded!</h1>
+<%- include('partials/header') -%>
+<% const log = mealLogs?.[0] || moodLogs?.[0]; %>
+
+<main class="container py-4">
+
+  <div class="d-flex justify-content-end mb-3">
+    <a href="/pin" class="btn btn-outline-secondary rounded-circle" aria-label="Switch to parent view">
+      <i class="fas fa-user-friends"></i>
+    </a>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+      <section class="card text-center p-4">
+
+        <% if (mealLogs?.length) { %>
+          <% if (mealLogs[0].meal.foodName == null) { %>
+            <h1 class="display-6 mb-3">Hmm...</h1>
+            <p class="fs-4">Sorry <%= mealLogs[0].childId.nickname %>, this is not a food!</p>
+          <% } else { %>
+            <h1 class="display-5 mb-4">Good job <%= mealLogs[0].childId.nickname %>!</h1>
+            <div class="mx-auto mb-4 rounded-circle border border-3 d-flex align-items-center justify-content-center"
+              style="width: 120px; height: 120px;">
+              <i class="fas fa-star fa-4x text-warning" aria-hidden="true"></i>
+            </div>
+            <p class="fs-4 mb-1">You just ate: <strong><%= mealLogs[0].meal.foodName %></strong></p>
+            <p class="fs-5 mb-0">Streak:</p>
+          <% } %>
+        <% } %>
+
+        <% if (moodLogs?.length) { %>
+          <h1 class="display-5 mb-4">Wow!</h1>
+          <div class="mx-auto mb-4 rounded-circle border border-3 d-flex align-items-center justify-content-center"
+            style="width: 120px; height: 120px;">
+            <i class="fas fa-star fa-4x text-warning" aria-hidden="true"></i>
+          </div>
+          <p class="fs-4 mb-1">You're feeling <strong><%= moodLogs[0].moodName %></strong></p>
+          <p class="fs-5 mb-0">Thank you for sharing your feelings, <%= moodLogs[0].childId.nickname %>!</p>
+        <% } %>
+
+      </section>
+    </div>
+  </div>
 
 
-<% if(mealLogs?.length){%>
-    <% if(mealLogs[0].meal.foodName == null) { %>
-        <p>Sorry <%= mealLogs[0].childId.nickname %> this is not a food!</p>
-    <% } else { %>  
-        <p>Good job <%= mealLogs[0].childId.nickname %>!</p>
- 
-        <p>You just ate:<%= mealLogs[0].meal.foodName %> </p>
+  <div class="d-flex justify-content-end mt-4">
+    <a href="/child?id=<%= log?.childId?._id %>" class="btn btn-outline-secondary btn-lg rounded-circle"
+      aria-label="Back to home">
+      <i class="fas fa-home"></i>
+    </a>
+  </div>
 
-        <p>Streak:</p>
-    <% } %>  
-<% } %>
+</main>
 
-<% if(moodLogs?.length){%>
-        <p>Wow! you're feeling <%= moodLogs[0].moodName %> </p>
-        <p> Thank you for sharing your feelings <%= moodLogs[0].childId.nickname %></p>
- 
-<% } %>  
-
-
+<%- include('partials/footer') -%>

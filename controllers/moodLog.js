@@ -12,7 +12,7 @@ module.exports = {
     analyzeMood: (req, res) => {
     },
     createMoodLog: async (req, res) => {
-        console.log(req.body)
+        const childId = req.query.childId
         const mood = req.body.mood
         if(!mood){
             return res.status(400).json({success: false})
@@ -20,12 +20,13 @@ module.exports = {
         try{
             const moodLog = new MoodLog({
                 moodName: mood,
-                childId: req.query.childId, 
+                childId: childId, 
             })
             await moodLog.save()
-            res.redirect(`/streak/${req.query.childId}?type=moodLog`)
+            res.redirect(`/streak/${childId}?type=moodLog`)
         }catch(err){
             console.error(err)
+            res.redirect(`/streak/${childId}?type=moodLog&upload=failed`)
         }
         
     },
