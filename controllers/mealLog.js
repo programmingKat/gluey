@@ -7,9 +7,9 @@ const Child = require("../models/Child")
 
 module.exports = {
     getMealLog: async (req, res) => {
-        let children = await Child.find({ parent: { $in: req.user._id } })
-        console.log("children", children)
-        res.render("mealLog.ejs", { user: req.user, childId: children[0]._id })
+        //let children = await Child.find({ parent: { $in: req.user._id } })
+        //console.log("children", children)
+        res.render("mealLog.ejs", { user: req.user, childId: req.query.childId})
     },
 
     identifyMeal: (req, res) => {
@@ -20,6 +20,8 @@ module.exports = {
 
     postMealLog: async (req, res) => {
         try {
+            console.log(req.query.childId)
+            return res.redirect(`/streak/${req.query.childId}?type=mealLog`);
             const result = await cloudinary.uploader.upload(req.body.imageData, { resource_type: "image" });
             //result.secure_url
             let openRouterResponse = await openRouter(result.secure_url)
